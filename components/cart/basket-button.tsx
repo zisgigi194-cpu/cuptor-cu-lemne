@@ -1,9 +1,10 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
-import { useEffect, useRef } from "react";
-import { cartCount, cartTotal, useCart } from "@/lib/cart";
-import { cn, lei } from "@/lib/utils";
+import { useEffect, useMemo, useRef } from "react";
+import { cartCount, cartTotal, resolveLines, useCart } from "@/lib/cart";
+import { ron } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
 
 /** Bounce the element whenever the basket's pulse changes. */
 function useBump<T extends HTMLElement>(pulse: number) {
@@ -25,7 +26,8 @@ function useBump<T extends HTMLElement>(pulse: number) {
 
 /** Header basket: bag icon with a gold counter. */
 export function BasketButton() {
-  const lines = useCart((s) => s.lines);
+  const raw = useCart((s) => s.lines);
+  const lines = useMemo(() => resolveLines(raw), [raw]);
   const pulse = useCart((s) => s.pulse);
   const setOpen = useCart((s) => s.setOpen);
   const count = cartCount(lines);
@@ -37,8 +39,8 @@ export function BasketButton() {
       type="button"
       data-cart-target
       onClick={() => setOpen(true)}
-      aria-label={count ? `Coșul tău: ${count} produse, ${lei(cartTotal(lines))}` : "Coșul tău este gol"}
-      className="btn btn-ghost btn-sm relative !overflow-visible"
+      aria-label={count ? `Coșul tău: ${count} produse, ${ron(cartTotal(lines))}` : "Coșul tău este gol"}
+      className="btn btn-ghost btn-sm relative !overflow-visible max-sm:!px-3.5"
     >
       <ShoppingBag aria-hidden="true" className="size-4" strokeWidth={1.6} />
       <span className="hidden sm:inline">Coș</span>
@@ -56,7 +58,8 @@ export function BasketButton() {
 
 /** Phones: a floating bar with count and total once the basket has something. */
 export function BasketFab() {
-  const lines = useCart((s) => s.lines);
+  const raw = useCart((s) => s.lines);
+  const lines = useMemo(() => resolveLines(raw), [raw]);
   const pulse = useCart((s) => s.pulse);
   const open = useCart((s) => s.open);
   const setOpen = useCart((s) => s.setOpen);
@@ -74,9 +77,9 @@ export function BasketFab() {
       <button ref={ref} type="button" data-cart-target onClick={() => setOpen(true)} className="btn btn-primary h-14 w-full justify-between px-5">
         <span className="flex items-center gap-3">
           <span className="grid size-7 place-items-center rounded-full bg-paper text-xs font-semibold tracking-normal text-bordeaux">{count}</span>
-          Vezi comanda
+          Vezi coșul
         </span>
-        <span className="font-serif text-lg tracking-normal normal-case italic">{lei(cartTotal(lines))}</span>
+        <span className="font-serif text-lg tracking-normal normal-case italic">{ron(cartTotal(lines))}</span>
       </button>
     </div>
   );

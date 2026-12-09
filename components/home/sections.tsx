@@ -1,255 +1,175 @@
-import { ArrowRight, ArrowUpRight, Navigation, Phone, Users } from "lucide-react";
+import { ArrowRight, Clock, MapPin, MessageCircle, Navigation, Phone, ShoppingBag, Store } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { Flourish, Monogram, Scallops, Seal } from "@/components/brand";
-import { CakePreview } from "@/components/cake-preview";
+import { ProductTile } from "@/components/catalog/product-tile";
+import { AtelierGallery } from "@/components/home/atelier-gallery";
 import { OpenStatus } from "@/components/open-status";
-import { OvenBoard } from "@/components/oven-board";
 import { SectionHead } from "@/components/page-intro";
-import { Photo } from "@/components/photo";
-import { ProductCard } from "@/components/product-card";
-import { CATEGORY_LOOK } from "@/lib/look";
-import { SplitText } from "@/components/split-text";
+import { ATELIER_PHOTOS, CATEGORIES, MIN_ORDER, VITRINA_PHOTOS, photoSrc, productsIn, ron } from "@/lib/catalog";
 import { HOURS_ROWS } from "@/lib/hours";
-import { CATEGORIES, PRODUCTS } from "@/lib/products";
-import { site, telHref } from "@/lib/site";
+import { site, telHref, whatsappHref } from "@/lib/site";
 
-const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
-
-/** Six arched doors, one per counter of the shop. */
-export function Doors() {
+/** The nine shelves as photo tiles, each a door to its filtered list. */
+export function Shelves() {
   return (
-    <section aria-labelledby="usi-titlu" className="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
-      <SectionHead center id="usi-titlu" accent="tot ce iese din cuptor" eyebrow="Ce găsiți la noi" title="Șase tejghele, *un singur* cuptor." />
-      <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3 md:gap-x-6 lg:gap-x-10">
-        {CATEGORIES.map((cat, i) => (
-          <Link key={cat.id} href={`/produse#${cat.id}`} data-reveal className="group block focus-ring rounded-[2rem]">
-            <div data-parallax={i % 3 === 1 ? 6 : 10} className="relative">
-              <Photo
-                alt={cat.label}
-                file={`categorii/${cat.id}.webp`}
-                icon={CATEGORY_LOOK[cat.id].icon}
-                tone={CATEGORY_LOOK[cat.id].tone}
-                className="arch frame-gold aspect-[4/5] shadow-[0_40px_70px_-40px_rgb(44_27_19/0.5)]"
-              />
-              <span className="absolute -bottom-6 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-ivory font-serif text-xl text-bordeaux italic shadow-md ring-1 ring-line-gold">
-                {ROMAN[i]}
-              </span>
-            </div>
-            <div className="mt-10 text-center">
-              <p className="t-script text-[1.8rem] leading-none text-gold">{cat.accent}</p>
-              <h3 className="t-h2 mt-2 !text-[clamp(2rem,1.4rem+1.6vw,3rem)]">{cat.label}</h3>
-              <p className="mx-auto mt-3 max-w-xs text-cocoa-soft">{cat.long}</p>
-              <span className="t-eyebrow mt-5 inline-flex items-center gap-2 text-bordeaux">
-                <span className="link-gold group-hover:bg-[length:100%_1px]">Descoperă</span>
-                <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** Live oven board beside its pitch. */
-export function OvenTeaser() {
-  return (
-    <section aria-labelledby="cuptor-titlu" className="relative overflow-hidden bg-[linear-gradient(180deg,var(--ivory)_0%,#f6ead9_50%,var(--ivory)_100%)] py-24 md:py-32">
-      <div className="mx-auto grid max-w-[88rem] items-center gap-12 px-6 md:grid-cols-[0.9fr_1.1fr] md:px-10 lg:gap-20">
-        <div>
-          <SectionHead id="cuptor-titlu" accent="scos acum de pe vatră" eyebrow="Din cuptor azi" title="Veniți când e *cald*." lead="Covrigii ies la fiecare oră și ceva, pâinea și börekul de câteva ori pe zi. Tabla cuptorului arată ce e cald chiar acum și ce iese în curând. Din șarja următoare vă putem păstra pe nume." />
-          <div data-reveal className="mt-8 flex flex-wrap gap-3">
-            <Link href="/din-cuptor" className="btn btn-primary">
-              Programul cuptorului
-              <ArrowRight className="size-4" aria-hidden="true" />
+    <section aria-labelledby="rafturi-titlu" className="mx-auto max-w-[88rem] px-4 pt-16 md:px-10 md:pt-24">
+      <SectionHead accent="ce avem" eyebrow="Rafturile noastre" title="Nouă *rafturi*, un singur cuptor." id="rafturi-titlu" />
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {CATEGORIES.map((c, i) => (
+          <li key={c.id} data-reveal className={i === 0 ? "col-span-2 lg:col-span-1" : undefined}>
+            <Link href={`/produse?categorie=${c.id}`} className="group relative block overflow-hidden rounded-[1.4rem] bg-cocoa">
+              <div className={i === 0 ? "relative aspect-[16/9] lg:aspect-[4/3]" : "relative aspect-[4/3]"}>
+                <Image src={photoSrc(c.cover)} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 50vw" quality={70} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.06]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-3 text-paper sm:p-5">
+                <p className="t-script text-[1.25rem] leading-none text-gold-light sm:text-[1.6rem]">{c.accent}</p>
+                <h3 className="font-serif text-[1.08rem] leading-tight font-[480] sm:text-[1.45rem]">{c.label}</h3>
+                <p className="mt-0.5 text-xs text-paper/75 sm:text-sm">{productsIn(c.id).length} produse</p>
+              </div>
             </Link>
-          </div>
-        </div>
-        <div data-reveal>
-          <OvenBoard />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Four favourites, straight into the basket. */
-export function Favorites() {
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
-  return (
-    <section aria-labelledby="favorite-titlu" className="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
-      <div className="flex flex-wrap items-end justify-between gap-8">
-        <SectionHead id="favorite-titlu" accent="cele mai cerute" eyebrow="Din vitrină" title="Ce iau *vecinii* zilnic" />
-        <Link data-reveal href="/produse" className="btn btn-ghost">
-          Toată vitrina
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {featured.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          </li>
         ))}
+      </ul>
+    </section>
+  );
+}
+
+/** A few products from every shelf, in rows that swipe sideways on a phone. */
+export function FromEveryShelf() {
+  return (
+    <section aria-labelledby="vitrina-titlu" className="pt-16 md:pt-24">
+      <div className="mx-auto max-w-[88rem] px-4 md:px-10">
+        <SectionHead accent="din fiecare raft" eyebrow="Vitrina de azi" title="Câte ceva *bun* de peste tot." id="vitrina-titlu" lead="Apăsați pe un produs pentru poze și detalii, sau pe + ca să-l puneți direct în coș." />
+      </div>
+      <div className="mt-6 space-y-10">
+        {CATEGORIES.map((c) => {
+          const items = productsIn(c.id);
+          return (
+            <div key={c.id} aria-labelledby={`rand-${c.id}`} role="group">
+              <div className="mx-auto flex max-w-[88rem] items-end justify-between gap-3 px-4 md:px-10">
+                <h3 id={`rand-${c.id}`} className="t-h3">
+                  {c.label}
+                </h3>
+                <Link href={`/produse?categorie=${c.id}`} className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-bordeaux">
+                  Toate ({items.length})
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="mx-auto max-w-[88rem]">
+                <div className="mt-3 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:scroll-px-10 md:px-10 [&::-webkit-scrollbar]:hidden">
+                  {items.slice(0, 6).map((p) => (
+                    <ProductTile key={p.slug} product={p} sizes="(min-width: 1024px) 18vw, 44vw" className="w-[44vw] max-w-[17rem] shrink-0 snap-start sm:w-[30vw] lg:w-[19%]" />
+                  ))}
+                  <Link
+                    href={`/produse?categorie=${c.id}`}
+                    className="grid w-[30vw] max-w-[11rem] shrink-0 snap-start place-items-center rounded-[1.25rem] bg-cream p-4 text-center ring-1 ring-line-gold"
+                  >
+                    <span>
+                      <span className="mx-auto grid size-11 place-items-center rounded-full bg-cocoa text-paper">
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </span>
+                      <span className="mt-2 block text-sm font-medium">Toate cele {items.length}</span>
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
 }
 
-/** Bordeaux band: the cake configurator, with a drawn cake. */
-export function CakeTeaser() {
-  const steps = [
-    ["Mărimea", "de la 8 la 60 de porții"],
-    ["Gustul", "blat, cremă, finisaj"],
-    ["Data", "cu 3 zile înainte"],
-  ];
-  return (
-    <section aria-labelledby="tort-titlu" className="relative">
-      <Scallops color="#cc4e25" />
-      <div className="linen relative overflow-hidden bg-[image:var(--grad-bordeaux)] text-paper">
-        <p aria-hidden="true" className="t-script pointer-events-none absolute -bottom-10 left-[-2%] text-[clamp(7rem,16vw,15rem)] leading-none text-white/[0.06] select-none">
-          Tort
-        </p>
-        <div className="relative mx-auto grid max-w-[88rem] items-center gap-14 px-6 py-24 md:grid-cols-2 md:px-10 md:py-28">
-          <div>
-            <SectionHead onDark id="tort-titlu" accent="pentru zile mari" eyebrow="Torturi la comandă" title="Tortul vostru, *desenat* de voi." lead="Alegeți mărimea, blatul, crema și finisajul, vedeți tortul cum prinde formă și prețul pe loc. Noi îl coacem, voi doar suflați în lumânări." />
-            <ol data-reveal className="mt-10 grid grid-cols-3 gap-3">
-              {steps.map(([title, hint], i) => (
-                <li key={title} className="rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/15">
-                  <span className="t-script text-3xl text-gold-light">{i + 1}.</span>
-                  <p className="mt-1 font-serif text-lg">{title}</p>
-                  <p className="text-xs text-paper/65">{hint}</p>
-                </li>
-              ))}
-            </ol>
-            <div data-reveal className="mt-10">
-              <Link href="/torturi" className="btn btn-gold h-14 px-8">
-                Compune tortul
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div data-reveal className="relative mx-auto w-full max-w-md">
-            <div className="arch relative bg-[linear-gradient(180deg,#fffaf1,#f3dcd2)] p-8 pt-16 shadow-[0_50px_90px_-40px_rgb(0_0_0/0.6)]">
-              <div className="float">
-                <CakePreview tiers={2} sponge="#f3e2b8" filling="#c2506a" look="flowers" gold />
-              </div>
-            </div>
-            <Seal tone="gold" rotate={10} text="La comandă · Cu drag · " className="absolute -top-6 -left-6 w-28 md:w-32" center={<span className="t-script text-2xl leading-none">de la 18 lei</span>} />
-          </div>
-        </div>
-      </div>
-      <Scallops color="#7c2410" flip className="-mt-px" />
-    </section>
-  );
-}
+const STEPS = [
+  { icon: ShoppingBag, title: "Alegeți din vitrină", text: "Puneți în coș ce vă place: bucăți sau, la fursecuri și baclava, la kilogram." },
+  { icon: MessageCircle, title: "Trimiteți pe WhatsApp", text: `Coșul pleacă la noi ca mesaj, cu numele și ora la care veniți. Comanda minimă: ${ron(MIN_ORDER)}.` },
+  { icon: Clock, title: "Vă confirmăm", text: "Răspundem pe WhatsApp cu confirmarea și prețul final." },
+  { icon: Store, title: "Intrați și luați", text: "Când ajungeți în magazin, comanda e deja pregătită pentru voi. Plătiți la ridicare." },
+];
 
-/** The oven in a few lines plus counted numbers. */
-export function StoryTeaser() {
-  const stats = [
-    { value: 6, label: "dimineața, deschidem ușa" },
-    { value: 7, label: "zile din 7, inclusiv duminica" },
-    { value: 6, label: "tejghele: de la covrigi la baklava" },
-    { value: 1, label: "cuptor cu lemne, pentru toate", fixed: true },
-  ];
+/** How ordering works: basket, WhatsApp, confirmation, pickup. */
+export function HowToOrder() {
   return (
-    <section aria-labelledby="poveste-titlu" className="mx-auto max-w-[88rem] px-6 py-24 md:px-10 md:py-32">
-      <div className="grid items-center gap-14 md:grid-cols-2 lg:gap-24">
-        <div className="relative mx-auto w-full max-w-lg">
-          <div data-curtain className="arch aspect-[4/5] overflow-hidden shadow-[0_40px_80px_-40px_rgb(44_27_19/0.55)]">
-            <Photo alt="Gura cuptorului cu lemne, cu focul aprins" file="poveste/cuptor.webp" icon="fire" tone="cocoa" className="size-full" />
-          </div>
-          <div data-parallax="18" className="absolute -right-4 -bottom-10 w-[46%] md:-right-12">
-            <div data-curtain="0.4" className="aspect-[3/4] overflow-hidden rounded-[1.5rem] shadow-[0_30px_60px_-25px_rgb(44_27_19/0.6)] ring-[6px] ring-ivory">
-              <Photo alt="Pide scoasă cu lopata de pe vatră" file="poveste/pide.webp" icon="pizza" tone="crust" className="size-full" label={false} />
-            </div>
-          </div>
-        </div>
-        <div>
-          <SectionHead id="poveste-titlu" accent="de ce lemne?" eyebrow="Cuptorul" title="Focul face *gustul*." />
-          <div data-reveal className="t-lead mt-6 max-w-xl space-y-4 text-cocoa-soft">
-            <p>Vatra încinsă cu lemne dă pâinii o coajă pe care cuptorul electric nu o poate face, iar pizzei și pidei marginile ușor afumate.</p>
-            <p>Din același cuptor ies covrigii, lahmacunul, cozonacul și baklava. Pe Strada Pașcani, în Voluntari, de la 6 dimineața.</p>
-          </div>
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8">
-            {stats.map((s) => (
-              <div key={s.label} data-reveal>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-[clamp(2.4rem,1.6rem+2vw,3.6rem)] leading-none font-[300] text-bordeaux tabular-nums">
-                  {s.fixed ? <span>{s.value}</span> : <span data-count={s.value}>{s.value}</span>}
-                </dd>
-                <dd className="mt-2 text-sm text-cocoa-soft">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link data-reveal href="/poveste" className="btn btn-ghost mt-10">
-            Despre cuptor
+    <section id="cum-comanzi" aria-labelledby="comanda-titlu" className="scroll-mt-24 px-3 pt-16 md:px-6 md:pt-24">
+      <div className="linen relative mx-auto max-w-[88rem] overflow-hidden rounded-[2rem] bg-[image:var(--grad-cocoa)] px-5 py-12 text-paper md:rounded-[2.5rem] md:px-12 md:py-16">
+        <SectionHead accent="simplu" eyebrow="Cum comandați" title="Primim pe *WhatsApp*, pregătim până ajungeți." id="comanda-titlu" onDark />
+        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <li key={s.title} data-reveal className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
+              <span className="flex items-center gap-3">
+                <span className="grid size-11 place-items-center rounded-full bg-[image:var(--grad-gold)] text-cocoa">
+                  <s.icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="t-script text-3xl text-gold-light">{i + 1}</span>
+              </span>
+              <h3 className="mt-4 font-serif text-xl font-[450]">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-paper/75">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/produse" className="btn btn-gold h-14 px-8">
+            Încep comanda
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
+          <a href={whatsappHref("Bună ziua! Aș avea o întrebare.")} target="_blank" rel="noopener noreferrer" className="btn h-14 px-7 text-paper ring-1 ring-white/30 hover:bg-white/10">
+            <MessageCircle className="size-4" aria-hidden="true" />
+            Întrebați-ne pe WhatsApp
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-/** Events card + visit card, side by side. */
-export function EventsAndVisit() {
+/** Real photos of the oven and the shop window (no people). */
+export function Atelier() {
   return (
-    <section aria-label="Evenimente și vizită" className="mx-auto max-w-[88rem] px-6 pb-8 md:px-10">
-      <div className="mb-14 text-center">
-        <Flourish className="mx-auto" />
-        <SplitText as="p" text="Pentru *zilele* mari și pentru fiecare dimineață." className="t-h2 mx-auto mt-6 max-w-3xl text-balance" />
-      </div>
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Link href="/evenimente" data-reveal className="group linen relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-[2rem] bg-[image:var(--grad-cocoa)] p-8 text-paper md:p-12">
-          <div aria-hidden="true" className="absolute top-0 right-0 h-full w-1/2 opacity-60 [mask-image:linear-gradient(to_left,#000,transparent)]">
-            <Photo alt="" icon="people" tone="cocoa" label={false} className="size-full" />
-          </div>
-          <div className="relative">
-            <p className="t-eyebrow flex items-center gap-2 text-gold-light">
-              <Users className="size-4" aria-hidden="true" /> Evenimente & corporate
-            </p>
-            <h2 className="t-h2 mt-4 max-w-md">
-              Botez, nuntă sau <em className="gild">ședință</em>?
-            </h2>
-            <p className="t-lead mt-4 max-w-md text-paper/75">Spuneți-ne câți invitați aveți: calculăm noi platourile de sărățele, baklava, prăjiturile și tortul. Plus cutii de covrigi și pateuri pentru birou.</p>
-          </div>
-          <span className="relative mt-8 inline-flex items-center gap-3 self-start rounded-full bg-paper/10 py-2 pr-2 pl-6 ring-1 ring-white/20 backdrop-blur transition-colors group-hover:bg-paper/20">
-            <span className="t-eyebrow">Calculează pentru invitați</span>
-            <span className="grid size-11 place-items-center rounded-full bg-[image:var(--grad-gold)] text-cocoa transition-transform duration-500 group-hover:rotate-45">
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </span>
-          </span>
-        </Link>
+    <section id="atelier" aria-labelledby="atelier-titlu" className="mx-auto max-w-[88rem] scroll-mt-24 px-4 pt-16 md:px-10 md:pt-24">
+      <SectionHead accent="din atelier" eyebrow="Cuptorul și vitrina" title="Așa arată *dimineața* la noi." id="atelier-titlu" lead="Aluatul la dospit, cuptorul, pâinea scoasă cu lopata și vitrina plină. Apăsați pe o poză ca s-o vedeți mare." />
+      <AtelierGallery photos={[...ATELIER_PHOTOS, ...VITRINA_PHOTOS]} />
+    </section>
+  );
+}
 
-        <div data-reveal className="card toile flex flex-col gap-6 p-8 [--toile-opacity:0.4] md:p-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="t-eyebrow text-bordeaux">Vizită</p>
-              <h2 className="t-h3 mt-2 !text-[1.9rem]">{site.address.street}</h2>
-              <p className="text-cocoa-soft">
-                {site.address.postalCode} {site.address.city}, {site.address.county}
-              </p>
-            </div>
-            <Monogram className="size-14 shrink-0 text-gold" />
-          </div>
-          <ul className="space-y-2">
-            {HOURS_ROWS.map((row) => (
-              <li key={row.days} className="flex justify-between gap-4 border-b border-dashed border-line pb-2">
-                <span>{row.days}</span>
-                <span className="font-serif italic tabular-nums">{row.time}</span>
-              </li>
-            ))}
-          </ul>
-          <OpenStatus className="self-start" />
-          <div className="mt-auto flex flex-wrap gap-3">
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+/** Address, hours and the ways to reach the shop. */
+export function Visit() {
+  return (
+    <section aria-labelledby="vizita-titlu" className="mx-auto max-w-[88rem] px-4 pt-16 md:px-10 md:pt-24">
+      <div className="card toile grid gap-8 p-6 [--toile-opacity:0.3] md:grid-cols-2 md:p-10">
+        <div>
+          <p className="t-script text-[2rem] leading-none text-gold">vă așteptăm</p>
+          <h2 id="vizita-titlu" className="t-h2 mt-2">
+            Strada <em className="gild">Pașcani</em> 2
+          </h2>
+          <p className="mt-3 flex items-start gap-2 text-cocoa-soft">
+            <MapPin className="mt-1 size-4 shrink-0 text-bordeaux" aria-hidden="true" />
+            {site.address.street}, {site.address.postalCode} {site.address.city}
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               <Navigation className="size-4" aria-hidden="true" />
               Navighează
             </a>
-            <a href={telHref} className="btn btn-ghost btn-sm">
+            <a href={telHref} className="btn btn-ghost">
               <Phone className="size-4" aria-hidden="true" />
-              Sună
+              {site.phoneDisplay}
             </a>
           </div>
+        </div>
+        <div>
+          <p className="t-eyebrow text-bordeaux">Program</p>
+          <ul className="mt-3 space-y-2">
+            {HOURS_ROWS.map((row) => (
+              <li key={row.days} className="flex justify-between gap-4 border-b border-dashed border-line pb-2">
+                <span>{row.days}</span>
+                <span className="font-serif tabular-nums italic">{row.time}</span>
+              </li>
+            ))}
+          </ul>
+          <OpenStatus className="mt-4" />
         </div>
       </div>
     </section>

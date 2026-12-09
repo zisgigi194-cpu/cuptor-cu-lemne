@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Car, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import Image from "next/image";
 import { Monogram } from "@/components/brand";
-import { ContactForm } from "@/components/contact-form";
 import { OpenStatus } from "@/components/open-status";
 import { PageIntro } from "@/components/page-intro";
 import { PageShell } from "@/components/page-shell";
-import { Photo } from "@/components/photo";
+import { photoSrc } from "@/lib/catalog";
 import { HOURS_ROWS } from "@/lib/hours";
-import { site, telHref } from "@/lib/site";
+import { site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Vizită · program, adresă și contact",
@@ -18,7 +18,7 @@ export default function VisitPage() {
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&z=16&output=embed`;
   return (
     <PageShell>
-      <PageIntro accent="vă așteptăm" eyebrow="Vizită" title="Pe Pașcani, la *mirosul* de pâine." lead="Ne găsiți după firma galbenă de pe Strada Pașcani 2, în Voluntari. Deschis în fiecare zi de la 06:00, cu parcare pentru clienți în fața magazinului." />
+      <PageIntro accent="vă așteptăm" eyebrow="Vizită" title="Pe Pașcani, la *mirosul* de pâine." lead="Ne găsiți după firma galbenă de pe Strada Pașcani 2, în Voluntari. Deschis în fiecare zi de la 06:00." />
 
       <section className="mx-auto grid max-w-[88rem] gap-6 px-6 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div data-reveal className="card toile flex flex-col gap-7 p-8 [--toile-opacity:0.35] md:p-10">
@@ -52,14 +52,10 @@ export default function VisitPage() {
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <Mail className="size-4 text-gold" aria-hidden="true" />
-              <a href={`mailto:${site.email}`} className="link-gold text-cocoa">
-                {site.email}
+              <MessageCircle className="size-4 text-gold" aria-hidden="true" />
+              <a href={whatsappHref("Bună ziua! Aș avea o întrebare.")} target="_blank" rel="noopener noreferrer" className="link-gold text-cocoa">
+                WhatsApp
               </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Car className="size-4 text-gold" aria-hidden="true" />
-              Parcare pentru clienți în fața magazinului
             </li>
           </ul>
           <div className="mt-auto flex flex-wrap gap-3">
@@ -82,20 +78,12 @@ export default function VisitPage() {
         </div>
       </section>
 
-      <section aria-labelledby="scrie-titlu" className="mx-auto mt-24 grid max-w-[88rem] items-center gap-12 px-6 md:px-10 lg:grid-cols-2">
-        <div data-curtain className="overflow-hidden rounded-[2rem]">
-          <Photo alt="Vitrina magazinului cu pâine, covrigi și prăjituri" file="vizita/interior.webp" icon="shop" tone="blush" className="aspect-[5/4]" />
-        </div>
-        <div>
-          <p data-reveal className="t-script text-4xl text-gold">primim comenzi</p>
-          <h2 id="scrie-titlu" data-reveal className="t-h2 mt-2">
-            Scrieți-ne un <em className="gild">rând</em>.
-          </h2>
-          <p data-reveal className="t-lead mt-4 text-cocoa-soft">Pentru pizza, pide, tăvi de baklava sau cozonaci, scrieți-ne sau sunați la {site.phoneDisplay}.</p>
-          <div data-reveal className="mt-8">
-            <ContactForm />
+      <section aria-label="Vitrina" className="mx-auto mt-6 grid max-w-[88rem] grid-cols-2 gap-3 px-6 md:grid-cols-4 md:px-10">
+        {["vitrina-2", "vitrina-4", "vitrina-5", "vitrina-7"].map((name) => (
+          <div key={name} data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem]">
+            <Image src={photoSrc(name)} alt="Vitrina magazinului" fill sizes="(min-width: 768px) 25vw, 50vw" quality={70} className="object-cover" />
           </div>
-        </div>
+        ))}
       </section>
     </PageShell>
   );

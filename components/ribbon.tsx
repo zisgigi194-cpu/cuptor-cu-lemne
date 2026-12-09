@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-const WORDS = ["Pâine pe vatră", "Covrigi de Voluntari", "Pide", "Lahmacun", "Baklava cu fistic", "Börek", "Gogoși", "Cozonac"];
+const WORDS = ["Pâine cu maia", "Ciabatta cu măsline", "Simit cu susan", "Pide cu brânză", "Baclava cu fistic", "Kadaif", "Ecler", "Covrig împletit"];
 
 /**
  * A silk ribbon of names drifting across, alternating serif and script,

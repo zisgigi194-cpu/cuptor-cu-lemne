@@ -655,3 +655,21 @@ html.sheet-open {
     animation: none !important;
   }
 }
+
+/* Product card: rises from the bottom on phones, settles in the centre on larger screens. */
+@media (min-width: 640px) {
+  dialog.sheet[open] .product-sheet {
+    animation: product-in 520ms var(--ease-silk);
+  }
+}
+@keyframes product-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.97);
+  }
+}
+
+/* Full-size photo viewer: fades in on black. */
+dialog.viewer[open] {
+  animation: sheet-fade 250ms ease-out;
+}

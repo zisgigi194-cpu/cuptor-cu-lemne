@@ -1,18 +1,20 @@
 "use client";
 
-import { Minus, Phone, Plus, ShoppingBag, X } from "lucide-react";
+import { Check, MessageCircle, Minus, Phone, Plus, ShoppingBag, Store, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Monogram } from "@/components/brand";
-import { Photo } from "@/components/photo";
 import { lockScroll } from "@/components/smooth-scroll";
-import { cartCount, cartTotal, maxNotice, orderMessage, useCart } from "@/lib/cart";
+import { cartCount, cartTotal, missingForMinimum, orderMessage, resolveLines, useCart } from "@/lib/cart";
+import { MIN_ORDER, photoSrc, productHref, qtyLabel, ron } from "@/lib/catalog";
+import { HOURS, localNow } from "@/lib/hours";
 import { site, telHref, whatsappHref } from "@/lib/site";
-import { cn, isoDateFromToday, lei } from "@/lib/utils";
+import { cn, isoDateFromToday } from "@/lib/utils";
 
-/** Pickup slots every 30 minutes, inside opening hours. */
-const TIMES = Array.from({ length: 26 }, (_, i) => {
-  const minutes = 7 * 60 + i * 30;
+/** Pickup slots every 30 minutes, from opening to half an hour before the latest closing. */
+const TIMES = Array.from({ length: 29 }, (_, i) => {
+  const minutes = 6 * 60 + 30 + i * 30;
   return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${minutes % 60 ? "30" : "00"}`;
 });
 
@@ -26,21 +28,22 @@ export function CartHydrator() {
 
 /**
  * The basket, as a sheet: from the right on desktop, from the bottom on
- * phones. Lines with steppers, then name / phone / day / hour, then one
- * button that opens WhatsApp with the order written out. Pay on pickup.
+ * phones. Lines with steppers, a bar towards the 50 RON minimum, then name,
+ * day and hour, and one button that opens WhatsApp with the order written
+ * out. The shop confirms; the order is ready when the guest walks in.
  */
 export function BasketDrawer() {
   const dialog = useRef<HTMLDialogElement>(null);
   const open = useCart((s) => s.open);
   const setOpen = useCart((s) => s.setOpen);
-  const lines = useCart((s) => s.lines);
+  const rawLines = useCart((s) => s.lines);
   const setQty = useCart((s) => s.setQty);
   const clear = useCart((s) => s.clear);
   const pickup = useCart((s) => s.pickup);
   const setPickup = useCart((s) => s.setPickup);
   const [sent, setSent] = useState(false);
-  const [minDate] = useState(() => isoDateFromToday(2));
-  const [errors, setErrors] = useState<{ name?: string; phone?: string; day?: string }>({});
+  const [minDate] = useState(() => isoDateFromToday(1));
+  const [errors, setErrors] = useState<{ name?: string; day?: string }>({});
 
   useEffect(() => {
     const el = dialog.current;
@@ -52,23 +55,24 @@ export function BasketDrawer() {
     } else if (!open && el.open) el.close();
   }, [open]);
 
+  const lines = useMemo(() => resolveLines(rawLines), [rawLines]);
   const count = cartCount(lines);
   const total = cartTotal(lines);
-  const notice = maxNotice(lines);
-  /* Long-notice items cannot be picked up today; very long ones not tomorrow either. */
-  const days = [
-    { id: "Azi", disabled: notice >= 12 },
-    { id: "Mâine", disabled: notice > 24 },
-    { id: "Altă zi", disabled: false },
-  ];
+  const missing = missingForMinimum(total);
+  const progress = Math.min(1, total / MIN_ORDER);
   const otherDay = pickup.day !== "Azi" && pickup.day !== "Mâine";
+  const todayClosed = (() => {
+    const { day, hour } = localNow();
+    return hour >= HOURS[day][1] - 0.5;
+  })();
 
   const send = (event: React.FormEvent) => {
     event.preventDefault();
+    if (missing > 0) return;
     const next: typeof errors = {};
-    if (pickup.name.trim().length < 2) next.name = "Cum vă numiți?";
-    if (pickup.phone.replace(/\D/g, "").length < 10) next.phone = "Avem nevoie de un număr de telefon valid.";
-    if (days.find((d) => d.id === pickup.day)?.disabled || pickup.day === "Altă zi") next.day = "Alegeți o zi de ridicare.";
+    if (pickup.name.trim().length < 2) next.name = "Cum vă numiți? Scriem numele pe comandă.";
+    if (pickup.day === "Altă zi") next.day = "Alegeți data ridicării.";
+    if (pickup.day === "Azi" && todayClosed) next.day = "Azi am închis. Alegeți mâine sau altă zi.";
     setErrors(next);
     if (Object.keys(next).length) return;
     window.open(whatsappHref(orderMessage(lines, pickup)), "_blank", "noopener,noreferrer");
@@ -78,7 +82,7 @@ export function BasketDrawer() {
   return (
     <dialog
       ref={dialog}
-      aria-label="Coșul tău"
+      aria-label="Coșul dumneavoastră"
       onClose={() => {
         document.documentElement.classList.remove("sheet-open");
         lockScroll(false);
@@ -92,10 +96,10 @@ export function BasketDrawer() {
     >
       <div
         data-lenis-prevent
-        className="sheet-panel toile absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col overflow-hidden rounded-t-[2rem] bg-ivory [--toile-opacity:0.35] sm:inset-y-3 sm:right-3 sm:left-auto sm:max-h-none sm:w-[460px] sm:rounded-[2rem] sm:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.5)]"
+        className="sheet-panel toile absolute inset-x-0 bottom-0 flex max-h-[94dvh] flex-col overflow-hidden rounded-t-[1.75rem] bg-ivory [--toile-opacity:0.35] sm:inset-y-3 sm:right-3 sm:left-auto sm:max-h-none sm:w-[460px] sm:rounded-[2rem] sm:shadow-[0_40px_80px_-30px_rgb(0_0_0/0.5)]"
       >
         <div className="awning h-2 shrink-0" aria-hidden="true" />
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <h2 className="t-h3 flex items-center gap-2.5">
             <ShoppingBag aria-hidden="true" className="size-5 text-bordeaux" strokeWidth={1.5} />
             Comanda ta
@@ -106,11 +110,11 @@ export function BasketDrawer() {
         </div>
 
         {sent ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 overflow-y-auto p-8 text-center">
             <Monogram className="size-16 text-gold" />
             <p className="t-script text-6xl text-bordeaux">Mulțumim!</p>
-            <p className="t-lead max-w-xs">S-a deschis WhatsApp cu comanda. Trimiteți mesajul și vă confirmăm noi ora de ridicare.</p>
-            <p className="text-sm text-cocoa-soft">Nu s-a deschis? Sunați-ne la {site.phoneDisplay}.</p>
+            <p className="t-lead max-w-xs">S-a deschis WhatsApp cu comanda. Trimiteți mesajul, iar noi vă confirmăm. Când intrați în magazin, comanda e deja pregătită.</p>
+            <p className="text-sm text-cocoa-soft">Nu s-a deschis WhatsApp? Sunați-ne la {site.phoneDisplay}.</p>
             <div className="mt-2 flex w-full flex-col gap-3">
               <button
                 type="button"
@@ -127,64 +131,82 @@ export function BasketDrawer() {
               </button>
             </div>
           </div>
-        ) : count === 0 ? (
+        ) : lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-            <p className="t-script text-6xl text-gold">Hai, nu fi timid</p>
-            <p className="t-lead">Coșul e încă gol. Covrigii sunt calzi.</p>
+            <p className="t-script text-5xl text-gold">Coșul e gol</p>
+            <p className="t-lead max-w-xs">Alegeți din vitrină și vă pregătim totul până ajungeți.</p>
             <Link href="/produse" onClick={() => dialog.current?.close()} className="btn btn-primary">
-              Vezi vitrina
+              Vezi produsele
             </Link>
           </div>
         ) : (
           <form onSubmit={send} className="flex min-h-0 flex-1 flex-col" noValidate>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5">
-              <ul className="space-y-3">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+              <ol className="mb-5 grid grid-cols-3 gap-1.5 text-center text-[0.7rem] leading-tight text-cocoa-soft">
+                {[
+                  [MessageCircle, "Primim pe WhatsApp"],
+                  [Check, "Confirmăm"],
+                  [Store, "Intrați și e gata"],
+                ].map(([Icon, label], i) => {
+                  const I = Icon as typeof Check;
+                  return (
+                    <li key={i} className="flex flex-col items-center gap-1 rounded-xl bg-paper/80 px-1.5 py-2 ring-1 ring-line">
+                      <I className="size-4 text-bordeaux" aria-hidden="true" />
+                      {label as string}
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <ul className="space-y-2.5">
                 {lines.map((line) => (
-                  <li key={line.key} className="flex gap-3 rounded-2xl bg-paper p-2.5 ring-1 ring-line">
-                    <Photo alt={line.name} tone="cream" icon="croissant" label={false} className="size-16 shrink-0 rounded-xl" />
+                  <li key={line.key} className="flex gap-3 rounded-2xl bg-paper p-2 ring-1 ring-line">
+                    <Link href={productHref(line.slug)} onClick={() => dialog.current?.close()} className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-parchment">
+                      <Image src={photoSrc(line.photo)} alt="" fill sizes="64px" quality={70} className="object-cover" />
+                    </Link>
                     <div className="min-w-0 flex-1">
                       <p className="font-serif leading-tight font-[450]">{line.name}</p>
-                      {line.detail ? <p className="text-sm text-cocoa-soft">{line.detail}</p> : null}
+                      <p className="text-xs text-cocoa-soft">
+                        {line.variant ? `${line.variant} · ` : ""}
+                        {ron(line.price)} / {line.unit}
+                      </p>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
-                        <div className="flex items-center rounded-full ring-1 ring-line">
-                          <button type="button" onClick={() => setQty(line.key, line.qty - 1)} className="grid size-8 place-items-center rounded-full hover:bg-cream" aria-label={`Scade ${line.name}`}>
+                        <div className="flex items-center rounded-full bg-ivory ring-1 ring-line">
+                          <button type="button" onClick={() => setQty(line.key, line.qty - line.step)} className="grid size-9 place-items-center rounded-full hover:bg-cream" aria-label={`Mai puțin: ${line.name}`}>
                             <Minus className="size-3.5" aria-hidden="true" />
                           </button>
-                          <span className="w-6 text-center text-sm font-medium tabular-nums" aria-live="polite">
-                            {line.qty}
+                          <span className="min-w-[3.4rem] text-center text-sm font-medium tabular-nums" aria-live="polite">
+                            {qtyLabel(line.qty, line.unit)}
                           </span>
-                          <button type="button" onClick={() => setQty(line.key, line.qty + 1)} className="grid size-8 place-items-center rounded-full hover:bg-cream" aria-label={`Încă un ${line.name}`}>
+                          <button type="button" onClick={() => setQty(line.key, line.qty + line.step)} className="grid size-9 place-items-center rounded-full hover:bg-cream" aria-label={`Mai mult: ${line.name}`}>
                             <Plus className="size-3.5" aria-hidden="true" />
                           </button>
                         </div>
-                        <span className="font-serif italic tabular-nums">{lei(line.price * line.qty)}</span>
+                        <span className="font-serif tabular-nums italic">{ron(line.price * line.qty)}</span>
                       </div>
                     </div>
                   </li>
                 ))}
               </ul>
 
-              <fieldset className="mt-7 space-y-4">
+              <fieldset className="mt-6 space-y-4">
                 <legend className="t-eyebrow mb-3 text-bordeaux">Ridicare din magazin</legend>
-                <Field label="Nume" error={errors.name}>
-                  <input value={pickup.name} onChange={(e) => setPickup({ name: e.target.value })} autoComplete="name" className="input" placeholder="Numele dumneavoastră" />
-                </Field>
-                <Field label="Telefon" error={errors.phone}>
-                  <input value={pickup.phone} onChange={(e) => setPickup({ phone: e.target.value })} autoComplete="tel" inputMode="tel" type="tel" className="input" placeholder="07xx xxx xxx" />
+                <Field label="Numele" error={errors.name}>
+                  <input value={pickup.name} onChange={(e) => setPickup({ name: e.target.value })} autoComplete="name" className="input" placeholder="Pe ce nume pregătim comanda" />
                 </Field>
                 <div>
                   <span className="mb-1.5 block text-sm font-medium">Ziua</span>
                   <div className="flex flex-wrap gap-2">
-                    {days.map((d) => (
+                    {["Azi", "Mâine", "Altă zi"].map((d) => (
                       <button
-                        key={d.id}
+                        key={d}
                         type="button"
-                        disabled={d.disabled}
-                        aria-pressed={d.id === "Altă zi" ? otherDay : pickup.day === d.id}
-                        onClick={() => setPickup({ day: d.id === "Altă zi" ? "Altă zi" : d.id })}
+                        disabled={d === "Azi" && todayClosed}
+                        aria-pressed={d === "Altă zi" ? otherDay : pickup.day === d}
+                        onClick={() => setPickup({ day: d })}
                         className="chip disabled:cursor-not-allowed disabled:opacity-35"
                       >
-                        {d.id}
+                        {d}
                       </button>
                     ))}
                   </div>
@@ -198,16 +220,13 @@ export function BasketDrawer() {
                       onChange={(e) => setPickup({ day: e.target.value || "Altă zi" })}
                     />
                   ) : null}
-                  {notice ? (
-                    <p className="mt-2 text-xs text-cocoa-soft">Unele produse se fac la comandă și au nevoie de {notice} ore de pregătire.</p>
-                  ) : null}
                   {errors.day ? (
                     <span role="alert" className="mt-1 block text-sm text-raspberry">
                       {errors.day}
                     </span>
                   ) : null}
                 </div>
-                <Field label="Ora (opțional)">
+                <Field label="Ora la care veniți (opțional)">
                   <select value={pickup.time} onChange={(e) => setPickup({ time: e.target.value })} className="input">
                     <option value="">Oricând în program</option>
                     {TIMES.map((t) => (
@@ -216,21 +235,43 @@ export function BasketDrawer() {
                   </select>
                 </Field>
                 <Field label="Mențiuni (opțional)">
-                  <textarea value={pickup.notes} onChange={(e) => setPickup({ notes: e.target.value })} rows={2} className="input min-h-20 py-3" placeholder="Feliată, ambalaj cadou, un bilețel..." />
+                  <textarea value={pickup.notes} onChange={(e) => setPickup({ notes: e.target.value })} rows={2} className="input min-h-20 py-3" placeholder="Feliată, ambalată separat..." />
                 </Field>
               </fieldset>
             </div>
 
-            <div className="shrink-0 border-t border-line bg-paper/90 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
+            <div className="shrink-0 border-t border-line bg-paper/95 px-5 pt-3.5 pb-[max(0.9rem,env(safe-area-inset-bottom))] backdrop-blur">
               <div className="flex items-baseline justify-between">
-                <span className="t-eyebrow text-cocoa-soft">Total</span>
-                <span className="t-price text-bordeaux">{lei(total)}</span>
+                <span className="text-sm text-cocoa-soft">
+                  Total estimat · {count} {count === 1 ? "produs" : "produse"}
+                </span>
+                <span className="t-price text-bordeaux">{ron(total)}</span>
               </div>
-              <p className="mt-1 text-xs text-cocoa-soft">Plata la ridicare, numerar sau card.</p>
-              <button type="submit" className="btn btn-primary mt-3 w-full">
-                Trimite comanda pe WhatsApp
-              </button>
-              <a href={telHref} className={cn("mt-1 flex items-center justify-center gap-2 py-2 text-sm text-cocoa-soft hover:text-cocoa")}>
+              <div className="mt-2.5" aria-live="polite">
+                <div className="h-1.5 overflow-hidden rounded-full bg-cream" aria-hidden="true">
+                  <div className={cn("h-full rounded-full transition-[width] duration-500", missing ? "bg-[image:var(--grad-gold)]" : "bg-[#4f9a5b]")} style={{ width: `${progress * 100}%` }} />
+                </div>
+                <p className={cn("mt-1.5 text-xs", missing ? "text-cocoa" : "text-[#2f6b3a]")}>
+                  {missing ? (
+                    <>
+                      Comanda minimă este {ron(MIN_ORDER)}. Mai adăugați <strong>{ron(missing)}</strong>.
+                    </>
+                  ) : (
+                    "Ați atins comanda minimă. Plata se face în magazin, la ridicare."
+                  )}
+                </p>
+              </div>
+              {missing ? (
+                <Link href="/produse" onClick={() => dialog.current?.close()} className="btn btn-gold mt-3 w-full">
+                  Mai adaug produse
+                </Link>
+              ) : (
+                <button type="submit" className="btn btn-primary mt-3 w-full">
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  Trimite comanda pe WhatsApp
+                </button>
+              )}
+              <a href={telHref} className="mt-1 flex items-center justify-center gap-2 py-1.5 text-sm text-cocoa-soft hover:text-cocoa">
                 <Phone aria-hidden="true" className="size-3.5" />
                 sau sunați: {site.phoneDisplay}
               </a>

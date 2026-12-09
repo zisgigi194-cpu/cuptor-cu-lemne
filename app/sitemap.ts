@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
-import { nav, site } from "@/lib/site";
+import { PRODUCTS, productHref } from "@/lib/catalog";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ href: "/" }, ...nav].map((page) => ({ url: `${site.url}${page.href === "/" ? "" : page.href}`, changeFrequency: "weekly", priority: page.href === "/" ? 1 : 0.8 }));
+  return [
+    { url: site.url, changeFrequency: "weekly", priority: 1 },
+    { url: `${site.url}/produse`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${site.url}/vizita`, changeFrequency: "monthly", priority: 0.6 },
+    ...PRODUCTS.map((p) => ({ url: `${site.url}${productHref(p.slug)}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+  ];
 }

@@ -37,12 +37,12 @@ const jost = Jost({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Brutărie, covrigi, pizza și patiserie turcească în ${site.address.city}`,
+    default: `${site.name} · Brutărie și patiserie în ${site.address.city}, Strada Pașcani 2`,
     template: `%s · ${site.name}`,
   },
   description:
-    "Pâine pe vatră la cuptor cu lemne, covrigi de Voluntari, pizza, pide și lahmacun, baklava și börek, gogoși, cozonaci și prăjituri. Strada Pașcani 2, Voluntari. Deschis zilnic de la 06:00.",
-  keywords: ["cuptor cu lemne", "brutărie Voluntari", "covrigi de Voluntari", "pizza Voluntari", "pide", "lahmacun", "baklava", "börek", "gogoși", "cozonac", "patiserie turcească", site.address.city],
+    "Pâine cu maia, ciabatta, lipii turcești, covrigi, patiserie, baclava și prăjituri. Comandați pe WhatsApp și găsiți comanda gata pregătită în magazin. Strada Pașcani 2, Voluntari. Deschis zilnic de la 06:00.",
+  keywords: ["Cuptor cu Lemne", "brutărie Voluntari", "pâine cu maia", "ciabatta", "lipie turcească", "simit", "pide", "baclava", "kadaif", "patiserie turcească", "prăjituri Voluntari", site.address.city],
   openGraph: { type: "website", locale: "ro_RO", siteName: site.name },
 };
 
@@ -59,7 +59,6 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   telephone: site.phoneE164,
-  email: site.email,
   priceRange: "$",
   address: {
     "@type": "PostalAddress",
@@ -71,19 +70,19 @@ const jsonLd = {
   },
   hasMap: site.mapsUrl,
   servesCuisine: ["Românească", "Turcească"],
+  image: `${site.url}/selectate-website/brutarie-vitrina-2.webp`,
   openingHoursSpecification: HOURS.map(([open, close], day) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: DAYS[day],
     opens: `${String(open).padStart(2, "0")}:00`,
     closes: `${String(close).padStart(2, "0")}:00`,
   })),
-  sameAs: Object.values(site.socials),
 };
 
 /* Runs before paint: hide animated elements only when motion is allowed and JS runs. */
 const motionGate = `(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('m');setTimeout(function(){if(!window.__motion)d.classList.add('m-off')},3000)}})();`;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children, modal }: Readonly<{ children: React.ReactNode; modal: React.ReactNode }>) {
   return (
     <html lang="ro" className={`${fraunces.variable} ${caveat.variable} ${jost.variable} antialiased`} suppressHydrationWarning>
       <head>
@@ -97,6 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <CartHydrator />
         <Header />
         {children}
+        {modal}
         <BasketFab />
         <BasketDrawer />
       </body>

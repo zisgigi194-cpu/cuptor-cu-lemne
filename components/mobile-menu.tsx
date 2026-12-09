@@ -35,13 +35,13 @@ export function MobileMenu() {
 
   return (
     <>
-      <button type="button" onClick={show} aria-haspopup="dialog" aria-expanded={open} className="btn btn-ghost btn-sm lg:hidden">
+      <button type="button" onClick={show} aria-haspopup="dialog" aria-expanded={open} aria-label="Meniu" className="btn btn-ghost btn-sm !px-3.5 lg:hidden">
         <span aria-hidden="true" className="flex w-4 flex-col gap-[4px]">
           <span className="h-px w-4 bg-current" />
           <span className="h-px w-2.5 bg-current" />
           <span className="h-px w-4 bg-current" />
         </span>
-        Meniu
+        <span className="hidden sm:inline">Meniu</span>
       </button>
 
       <dialog

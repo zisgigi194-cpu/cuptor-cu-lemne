@@ -6,7 +6,7 @@
 export const site = {
   name: "Cuptor cu Lemne",
   legalName: "Cuptor cu Lemne",
-  trade: "Brutărie · Covrigi · Pizza · Patiserie",
+  trade: "Brutărie · Covrigi · Patiserie · Baclava",
   motto: "Copt pe vatră, la foc de lemne.",
   url: "https://cuptorculemne.ro",
   phoneDisplay: "0730 021 215",
@@ -32,10 +32,8 @@ export const telHref = `tel:${site.phoneE164}`;
 export const whatsappHref = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-  { href: "/produse", label: "Vitrina", blurb: "pâine, covrigi, pizza, dulciuri" },
-  { href: "/din-cuptor", label: "Din cuptor", blurb: "ce iese cald azi" },
-  { href: "/torturi", label: "Torturi", blurb: "compune-ți tortul" },
-  { href: "/evenimente", label: "Evenimente", blurb: "platouri & corporate" },
-  { href: "/poveste", label: "Cuptorul", blurb: "vatră și foc de lemne" },
-  { href: "/vizita", label: "Vizită", blurb: "Voluntari, 06–21" },
+  { href: "/produse", label: "Produse", blurb: "toată vitrina, pe categorii" },
+  { href: "/#cum-comanzi", label: "Cum comanzi", blurb: "pe WhatsApp, gata la ridicare" },
+  { href: "/#atelier", label: "Atelierul", blurb: "cuptorul și vitrina" },
+  { href: "/vizita", label: "Vizită", blurb: "Strada Pașcani 2, Voluntari" },
 ] as const;

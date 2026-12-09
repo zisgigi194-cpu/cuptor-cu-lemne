@@ -34,6 +34,11 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Sticky bars under the header (product filters) follow it in and out. */
+  useEffect(() => {
+    document.documentElement.style.setProperty("--header-offset", hidden ? "0px" : "calc(var(--header-h) + 0.75rem)");
+  }, [hidden]);
+
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
@@ -50,7 +55,7 @@ export function Header() {
       </a>
       <div
         className={cn(
-          "mx-auto flex h-[var(--header-h)] max-w-[88rem] items-center justify-between gap-3 rounded-full pr-2.5 pl-4 transition-[background-color,box-shadow,backdrop-filter] duration-500",
+          "mx-auto flex h-[var(--header-h)] max-w-[88rem] items-center justify-between gap-2 rounded-full pr-2 pl-2.5 sm:gap-3 sm:pr-2.5 sm:pl-4 transition-[background-color,box-shadow,backdrop-filter] duration-500",
           scrolled ? "bg-paper/92 shadow-[0_20px_50px_-30px_rgb(44_27_19/0.45)] ring-1 ring-line-gold backdrop-blur-xl" : "bg-transparent",
         )}
       >

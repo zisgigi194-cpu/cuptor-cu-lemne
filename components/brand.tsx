@@ -34,14 +34,14 @@ export function Monogram({ className }: { className?: string }) {
  */
 export function Logo({ onDark, compact }: { onDark?: boolean; compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[image:var(--grad-gold)] text-cocoa shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_14px_-6px_rgb(29_24_20/0.6)] sm:size-11">
-        <Monogram className="size-8 sm:size-9" />
+    <span className="flex items-center gap-2 sm:gap-2.5">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[image:var(--grad-gold)] text-cocoa shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_14px_-6px_rgb(29_24_20/0.6)] sm:size-11">
+        <Monogram className="size-7 sm:size-9" />
       </span>
       <span className="leading-none">
         <span
           className={cn(
-            "block rounded-md bg-cocoa px-2.5 pt-[0.32rem] pb-[0.26rem] font-serif text-[1rem] font-[800] tracking-[0.02em] whitespace-nowrap text-gold-light uppercase [font-variation-settings:'SOFT'_100,'WONK'_0] sm:text-[1.18rem]",
+            "block rounded-md bg-cocoa px-2.5 pt-[0.32rem] pb-[0.26rem] font-serif text-[0.92rem] font-[800] tracking-[0.02em] whitespace-nowrap text-gold-light uppercase [font-variation-settings:'SOFT'_100,'WONK'_0] sm:text-[1.18rem]",
             onDark && "ring-1 ring-gold-light/40",
           )}
         >
@@ -49,7 +49,7 @@ export function Logo({ onDark, compact }: { onDark?: boolean; compact?: boolean 
         </span>
         {compact ? null : (
           <span className={cn("t-eyebrow mt-1.5 hidden text-[0.52rem] tracking-[0.26em] sm:block", onDark ? "text-gold-light/80" : "text-cocoa-soft")}>
-            Pâine · Covrigi · Pizza · Patiserie
+            Pâine · Covrigi · Patiserie · Baclava
           </span>
         )}
       </span>

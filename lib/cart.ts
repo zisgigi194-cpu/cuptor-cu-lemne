@@ -2,33 +2,26 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { MIN_ORDER, PRODUCTS, qtyLabel, ron, type Unit, unitStep } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { lei } from "@/lib/utils";
 
 /*
- * The basket. Kept in localStorage, so a guest who closes the tab finds it
- * where they left it. No payment: checkout writes a WhatsApp message that the
- * shop confirms, and the guest pays on pickup.
+ * The basket, kept in localStorage. No payment on the site: checkout writes
+ * a WhatsApp message, the shop confirms it, and the order is ready when the
+ * guest walks in. Minimum order: MIN_ORDER.
  *
- * A line stores its own name, detail and price, so products, event boxes and
- * anything else can share one basket.
+ * Lines keep only slug, variant and quantity; name, price and photo are read
+ * from the catalog, so a price change reaches baskets that are already saved.
  */
 
 export type CartLine = {
   key: string;
-  /** Product id, for the thumbnail. Absent for boxes and custom lines. */
-  productId?: string;
-  name: string;
-  detail?: string;
-  price: number;
+  slug: string;
+  variant?: string;
   qty: number;
-  /** Hours of notice this line needs, if any. */
-  preorderHours?: number;
 };
 
-export type Pickup = { name: string; phone: string; day: string; time: string; notes: string };
-
-type NewLine = Omit<CartLine, "qty">;
+export type Pickup = { name: string; day: string; time: string; notes: string };
 
 type CartState = {
   lines: CartLine[];
@@ -36,12 +29,16 @@ type CartState = {
   /** Bumped on every add, so the basket button can play its bounce. */
   pulse: number;
   pickup: Pickup;
-  add: (line: NewLine, qty?: number) => void;
+  add: (slug: string, variant: string | undefined, qty: number) => void;
   setQty: (key: string, qty: number) => void;
   clear: () => void;
   setOpen: (open: boolean) => void;
   setPickup: (patch: Partial<Pickup>) => void;
 };
+
+export const lineKey = (slug: string, variant?: string) => (variant ? `${slug}|${variant}` : slug);
+
+const round = (n: number) => Math.round(n * 100) / 100;
 
 export const useCart = create<CartState>()(
   persist(
@@ -49,53 +46,75 @@ export const useCart = create<CartState>()(
       lines: [],
       open: false,
       pulse: 0,
-      pickup: { name: "", phone: "", day: "Azi", time: "", notes: "" },
-      add: (line, qty = 1) =>
+      pickup: { name: "", day: "Azi", time: "", notes: "" },
+      add: (slug, variant, qty) =>
         set((state) => {
-          const existing = state.lines.find((l) => l.key === line.key);
+          const key = lineKey(slug, variant);
+          const existing = state.lines.find((l) => l.key === key);
           const lines = existing
-            ? state.lines.map((l) => (l.key === line.key ? { ...l, qty: l.qty + qty } : l))
-            : [...state.lines, { ...line, qty }];
+            ? state.lines.map((l) => (l.key === key ? { ...l, qty: round(l.qty + qty) } : l))
+            : [...state.lines, { key, slug, variant, qty: round(qty) }];
           return { lines, pulse: state.pulse + 1 };
         }),
       setQty: (key, qty) =>
         set((state) => ({
-          lines: qty <= 0 ? state.lines.filter((l) => l.key !== key) : state.lines.map((l) => (l.key === key ? { ...l, qty } : l)),
+          lines: qty <= 0 ? state.lines.filter((l) => l.key !== key) : state.lines.map((l) => (l.key === key ? { ...l, qty: round(qty) } : l)),
         })),
       clear: () => set({ lines: [] }),
       setOpen: (open) => set({ open }),
       setPickup: (patch) => set((state) => ({ pickup: { ...state.pickup, ...patch } })),
     }),
     {
-      name: "aurelia-cos",
+      name: "cuptor-cos-v2",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ lines: state.lines, pickup: state.pickup }),
+      /* Drop lines whose product left the catalog. */
+      merge: (saved, current) => {
+        const s = saved as Partial<CartState> | undefined;
+        return {
+          ...current,
+          ...s,
+          lines: (s?.lines ?? []).filter((l) => PRODUCTS.some((p) => p.slug === l.slug)),
+        };
+      },
       /* Hydrated after mount (CartHydrator) so server and first client render match. */
       skipHydration: true,
     },
   ),
 );
 
-export const cartTotal = (lines: CartLine[]) => lines.reduce((sum, l) => sum + l.price * l.qty, 0);
-export const cartCount = (lines: CartLine[]) => lines.reduce((sum, l) => sum + l.qty, 0);
-export const maxNotice = (lines: CartLine[]) => lines.reduce((max, l) => Math.max(max, l.preorderHours ?? 0), 0);
+export type ResolvedLine = CartLine & { name: string; unit: Unit; step: number; price: number; photo: string };
+
+/** Lines with their catalog data (name, unit, price, photo). */
+export function resolveLines(lines: CartLine[]): ResolvedLine[] {
+  return lines.flatMap((line) => {
+    const p = PRODUCTS.find((x) => x.slug === line.slug);
+    return p ? [{ ...line, name: p.name, unit: p.unit, step: unitStep(p.unit), price: p.price, photo: p.photos[0] }] : [];
+  });
+}
+
+export const cartTotal = (lines: ResolvedLine[]) => lines.reduce((sum, l) => sum + l.price * l.qty, 0);
+
+/** Pieces count one by one; a weighed product counts once. */
+export const cartCount = (lines: ResolvedLine[]) => lines.reduce((sum, l) => sum + (l.unit === "buc" ? l.qty : 1), 0);
+
+export const missingForMinimum = (total: number) => Math.max(0, MIN_ORDER - total);
 
 /** The WhatsApp message the guest sends. Plain text, one line per item. */
-export function orderMessage(lines: CartLine[], pickup: Pickup) {
-  const rows = lines.map((l) => `• ${l.qty} × ${l.name}${l.detail ? ` (${l.detail})` : ""} — ${lei(l.price * l.qty)}`);
+export function orderMessage(lines: ResolvedLine[], pickup: Pickup) {
+  const rows = lines.map((l) => `• ${qtyLabel(l.qty, l.unit)} × ${l.name}${l.variant ? ` (${l.variant.toLowerCase()})` : ""} — ${ron(l.price * l.qty)}`);
   return [
-    `Bună ziua, ${site.name}! Aș dori să comand pentru ridicare:`,
+    `Bună ziua, ${site.name}! Aș dori să comand pentru ridicare din magazin:`,
     "",
     ...rows,
     "",
-    `Total: ${lei(cartTotal(lines))}`,
+    `Total estimat: ${ron(cartTotal(lines))}`,
     "",
-    `Nume: ${pickup.name}`,
-    `Telefon: ${pickup.phone}`,
-    `Ridicare: ${pickup.day}${pickup.time ? `, la ${pickup.time}` : ""}`,
-    pickup.notes ? `Mențiuni: ${pickup.notes}` : "",
+    `Nume: ${pickup.name.trim()}`,
+    `Ridicare: ${pickup.day}${pickup.time ? `, ora ${pickup.time}` : ""}`,
+    pickup.notes.trim() ? `Mențiuni: ${pickup.notes.trim()}` : "",
     "",
-    "Mulțumesc!",
+    "Aștept confirmarea. Mulțumesc!",
   ]
     .filter((row, i, all) => row !== "" || all[i - 1] !== "")
     .join("\n")
