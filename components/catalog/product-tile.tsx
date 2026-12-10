@@ -22,8 +22,8 @@ export function ProductTile({ product, className, sizes = "(min-width: 1280px) 2
   const more = product.photos.length;
 
   return (
-    <article className={cn("group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-paper ring-1 ring-line transition-shadow duration-500 hover:shadow-[0_24px_50px_-30px_rgb(44_27_19/0.55)]", className)}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-parchment">
+    <article className={cn("group relative flex flex-col overflow-hidden rounded-[1.25rem] bg-[image:var(--grad-cocoa)] text-paper ring-1 ring-white/8 shadow-[0_18px_40px_-28px_rgb(29_24_20/0.7)] transition-shadow duration-500 hover:shadow-[0_28px_56px_-28px_rgb(29_24_20/0.8)]", className)}>
+      <div className="photo-frame aspect-[4/3] overflow-hidden">
         <Image
           src={photoSrc(product.photos[0])}
           alt={product.name}
@@ -31,10 +31,10 @@ export function ProductTile({ product, className, sizes = "(min-width: 1280px) 2
           sizes={sizes}
           quality={85}
           priority={priority}
-          className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.05]"
+          className="photo-tune object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.05]"
         />
         {more > 1 ? (
-          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-cocoa/65 px-2 py-0.5 text-[0.68rem] font-medium text-paper backdrop-blur">{more} poze</span>
+          <span className="pointer-events-none absolute top-2 left-2 z-[2] rounded-full bg-cocoa/65 px-2 py-0.5 text-[0.68rem] font-medium text-paper backdrop-blur">{more} poze</span>
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
@@ -44,8 +44,8 @@ export function ProductTile({ product, className, sizes = "(min-width: 1280px) 2
           </Link>
         </h3>
         <div className="mt-auto flex items-end justify-between gap-2">
-          <p className="text-[0.8rem] leading-tight text-cocoa-soft">
-            <span className="font-serif text-[1.05rem] text-bordeaux italic">{ron(product.price)}</span> / {unitLabel(product.unit)}
+          <p className="text-[0.8rem] leading-tight text-paper/65">
+            <span className="font-serif text-[1.05rem] text-gold-light italic">{ron(product.price)}</span> / {unitLabel(product.unit)}
             {product.variants ? <span className="block text-[0.72rem]">{product.variants.length} feluri</span> : null}
           </p>
           {product.variants ? (
@@ -53,7 +53,7 @@ export function ProductTile({ product, className, sizes = "(min-width: 1280px) 2
               href={href}
               scroll={false}
               aria-label={`Alege felul: ${product.name}`}
-              className="relative z-[2] grid size-10 shrink-0 place-items-center rounded-full bg-cocoa text-paper shadow-md transition-transform active:scale-90 sm:size-11"
+              className="relative z-[2] grid size-10 shrink-0 place-items-center rounded-full bg-paper text-cocoa shadow-md transition-transform active:scale-90 sm:size-11"
             >
               <Plus className="size-5" aria-hidden="true" />
             </Link>

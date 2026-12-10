@@ -19,7 +19,7 @@ export function Shelves() {
           <li key={c.id} data-reveal className={i === 0 ? "col-span-2 lg:col-span-1" : undefined}>
             <Link href={`/produse?categorie=${c.id}`} className="group relative block overflow-hidden rounded-[1.4rem] bg-cocoa">
               <div className={i === 0 ? "relative aspect-[16/9] lg:aspect-[4/3]" : "relative aspect-[4/3]"}>
-                <Image src={photoSrc(c.cover)} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 50vw" quality={70} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.06]" />
+                <Image src={photoSrc(c.cover)} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 50vw" quality={70} className="photo-tune object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.06]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-3 text-paper sm:p-5">

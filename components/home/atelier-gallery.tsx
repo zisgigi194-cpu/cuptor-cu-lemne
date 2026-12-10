@@ -23,9 +23,9 @@ export function AtelierGallery({ photos }: { photos: string[] }) {
       <ul className="mt-8 grid auto-rows-[38vw] grid-cols-2 gap-2.5 sm:auto-rows-[15rem] sm:gap-3 md:grid-cols-4">
         {shown.map((name, i) => (
           <li key={name} className={cn(i % 7 === 0 && "col-span-2 row-span-2", i % 7 === 4 && "md:col-span-2")}>
-            <button type="button" onClick={() => setOpen(i)} className="group relative block size-full overflow-hidden rounded-[1.1rem] bg-parchment" aria-label={`Vezi mare fotografia ${i + 1}`}>
-              <Image src={photoSrc(name)} alt="" fill sizes={i % 7 === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} quality={70} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.05]" />
-              <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-paper/85 text-cocoa shadow backdrop-blur">
+            <button type="button" onClick={() => setOpen(i)} className="photo-frame group block size-full overflow-hidden rounded-[1.1rem]" aria-label={`Vezi mare fotografia ${i + 1}`}>
+              <Image src={photoSrc(name)} alt="" fill sizes={i % 7 === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} quality={70} className="photo-tune object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.05]" />
+              <span className="absolute right-2 bottom-2 z-[2] grid size-8 place-items-center rounded-full bg-paper/85 text-cocoa shadow backdrop-blur">
                 <Expand className="size-3.5" aria-hidden="true" />
               </span>
             </button>

@@ -456,6 +456,33 @@ html.lenis body {
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
 }
 
+/*
+ * Product photos were shot in flat, low light on pale paper. On white they
+ * look grey. A warm charcoal frame (like the oven mouth), a soft ember glow
+ * behind and a vignette pull the eye to the bread; a light tune lifts the
+ * photo without looking edited.
+ */
+.photo-frame {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 70% at 50% 40%, rgb(194 122 58 / 0.35) 0%, transparent 70%),
+    linear-gradient(160deg, #3a2f27 0%, #241d18 55%, #15110e 100%);
+}
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 95% at 50% 45%, transparent 55%, rgb(21 17 14 / 0.42) 100%),
+    linear-gradient(180deg, rgb(255 214 150 / 0.06) 0%, transparent 40%);
+}
+.photo-tune {
+  filter: brightness(1.05) contrast(1.08) saturate(1.14) sepia(0.06);
+}
+
 }
 
 /* ---------- Motion gate ----------

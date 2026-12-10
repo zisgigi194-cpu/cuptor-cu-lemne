@@ -28,7 +28,7 @@ export function Gallery({ photos, alt, priority }: { photos: string[]; alt: stri
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-[1.5rem] bg-cocoa shadow-[0_30px_60px_-34px_rgb(44_27_19/0.6)]">
+      <div className="photo-frame overflow-hidden rounded-[1.5rem] shadow-[0_30px_60px_-34px_rgb(44_27_19/0.6)]">
         <div
           ref={track}
           onScroll={(e) => {
@@ -53,7 +53,7 @@ export function Gallery({ photos, alt, priority }: { photos: string[]; alt: stri
                   quality={85}
                   priority={priority && i === 0}
                   draggable={false}
-                  className={portrait ? "object-contain" : "object-cover"}
+                  className={portrait ? "photo-tune object-contain" : "photo-tune object-cover"}
                 />
               </div>
             );
@@ -61,7 +61,7 @@ export function Gallery({ photos, alt, priority }: { photos: string[]; alt: stri
         </div>
 
         {many ? (
-          <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cocoa/70 px-2.5 py-1 text-xs font-medium tabular-nums text-paper backdrop-blur">
+          <span className="pointer-events-none absolute top-3 left-3 z-[2] rounded-full bg-cocoa/70 px-2.5 py-1 text-xs font-medium tabular-nums text-paper backdrop-blur">
             {index + 1} / {photos.length}
           </span>
         ) : null}
@@ -69,7 +69,7 @@ export function Gallery({ photos, alt, priority }: { photos: string[]; alt: stri
         <button
           type="button"
           onClick={() => setViewer(index)}
-          className="absolute right-3 bottom-3 inline-flex h-11 items-center gap-2 rounded-full bg-paper/92 pr-4 pl-3.5 text-[0.8rem] font-medium text-cocoa shadow-lg ring-1 ring-black/5 backdrop-blur transition-transform active:scale-95"
+          className="absolute right-3 bottom-3 z-[2] inline-flex h-11 items-center gap-2 rounded-full bg-paper/92 pr-4 pl-3.5 text-[0.8rem] font-medium text-cocoa shadow-lg ring-1 ring-black/5 backdrop-blur transition-transform active:scale-95"
         >
           <Expand className="size-4" aria-hidden="true" />
           Vezi poza mare
@@ -77,10 +77,10 @@ export function Gallery({ photos, alt, priority }: { photos: string[]; alt: stri
 
         {many ? (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="Fotografia anterioară" className="absolute top-1/2 left-3 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-cocoa shadow-md backdrop-blur hover:bg-paper md:grid">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Fotografia anterioară" className="absolute top-1/2 left-3 z-[2] hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-cocoa shadow-md backdrop-blur hover:bg-paper md:grid">
               <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Fotografia următoare" className="absolute top-1/2 right-3 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-cocoa shadow-md backdrop-blur hover:bg-paper md:grid">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Fotografia următoare" className="absolute top-1/2 right-3 z-[2] hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-cocoa shadow-md backdrop-blur hover:bg-paper md:grid">
               <ChevronRight className="size-5" aria-hidden="true" />
             </button>
           </>
