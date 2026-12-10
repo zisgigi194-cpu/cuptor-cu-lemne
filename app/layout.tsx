@@ -5,6 +5,7 @@ import "./globals.css";
 import { BasketFab } from "@/components/cart/basket-button";
 import { BasketDrawer, CartHydrator } from "@/components/cart/basket-drawer";
 import { Header } from "@/components/header";
+import { HolidayGreeting } from "@/components/holiday-greeting";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { HOURS } from "@/lib/hours";
 import { site } from "@/lib/site";
@@ -99,6 +100,7 @@ export default function RootLayout({ children, modal }: Readonly<{ children: Rea
         {modal}
         <BasketFab />
         <BasketDrawer />
+        <HolidayGreeting />
       </body>
     </html>
   );

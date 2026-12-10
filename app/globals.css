@@ -700,3 +700,31 @@ html.sheet-open {
 dialog.viewer[open] {
   animation: sheet-fade 250ms ease-out;
 }
+
+/* December greeting: a small card in the middle, not a side sheet. */
+dialog.greeting {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+dialog.greeting::backdrop {
+  background: rgb(29 24 20 / 0.5);
+  backdrop-filter: blur(6px) saturate(0.9);
+}
+/* Author `display` would beat the browser's hide-when-closed rule, so grid only while open. */
+dialog.greeting[open] {
+  display: grid;
+  place-items: center;
+}
+dialog.greeting[open] .greeting-card {
+  animation: greeting-in 320ms var(--ease-silk);
+}
+@keyframes greeting-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

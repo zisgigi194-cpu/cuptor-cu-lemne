@@ -13,18 +13,14 @@ Marcate `review: true` în catalog. Verificați numele și ce conțin.
 | Pâine | Pâine brună | `/produse/paine-bruna` |
 | Pâine | Pâine rotundă tăvălită | `/produse/paine-rotunda-tavalita` |
 | Pâine | Pâine ovală crestată | `/produse/paine-ovala-crestata` |
-| Pâine | Pâine de casă | `/produse/paine-de-casa` |
 | Baghete & ciabatta | Sandviș în baghetă | `/produse/sandvis-in-bagheta` |
-| Lipii & pide | Lipie subțire | `/produse/lipie-subtire` |
 | Patiserie sărată | Foietaj cu șuncă | `/produse/foietaj-cu-sunca` |
 | Patiserie sărată | Plăcintă din foi | `/produse/placinta-din-foi` |
 | Patiserie sărată | Plăcintă foietaj | `/produse/placinta-foietaj` |
-| Patiserie sărată | Rulou foietaj cu brânză | `/produse/rulou-foietaj-cu-branza` |
+| Patiserie sărată | Ștrudel | `/produse/rulou-foietaj-cu-branza` |
 | Patiserie sărată | Pateu lung cu susan | `/produse/pateu-lung-cu-susan` |
 | Patiserie sărată | Pateuri mici cu susan | `/produse/pateuri-mici-cu-susan` |
 | Patiserie sărată | Biluțe cu susan | `/produse/bilute-cu-susan` |
-| Patiserie dulce | Covrig moale glazurat | `/produse/covrig-moale-glazurat` |
-| Patiserie dulce | Corn glazurat cu ciocolată | `/produse/corn-glazurat-cu-ciocolata` |
 | Patiserie dulce | Rulou cu nucă | `/produse/rulou-cu-nuca` |
 | Patiserie dulce | Rulou dulce cu zahăr | `/produse/rulou-cu-zahar` |
 | Patiserie dulce | Rulou foietaj glazurat | `/produse/rulou-foietaj-glazurat` |
@@ -70,12 +66,12 @@ Acum sunt la **kilogram** (pași de 0,5 kg). Confirmați sau mutați la bucată 
 
 ## 3. Produse cu mai multe feluri (clientul alege)
 
-- Pâine albă în formă
+- Pâine albă simplă & cu susan
 - Covrig mare împletit
 
 ## 4. Poze lăsate deoparte
 
-- `atelier-1`, `vitrina-1`: apar persoane (fără acord).
+- `atelier-1`, `vitrina-1`, `chifla-rotunda-1`: apar persoane (fără acord).
 - `lipii-asortate-1`: s-a păstrat doar varianta 2 (copertă la „Lipii & pide”).
 - `paini-asortate-1..4`: folosite doar ca poze de atmosferă / copertă, nu ca produs.
 

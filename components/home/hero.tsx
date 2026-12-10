@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 /**
  * First screen. The promise, the two ways in (products, how to order) and
- * real photos: the oven with fresh bread, and a simit.
+ * two real photos: the oven, and the shop front on Strada Pașcani.
  */
 export function Hero() {
   return (
@@ -61,9 +61,13 @@ export function Hero() {
             </div>
           </div>
 
-          <div data-curtain="0.7" className="absolute -bottom-6 -left-3 aspect-square w-[38%] overflow-hidden rounded-full shadow-[0_30px_60px_-25px_rgb(44_27_19/0.6)] ring-[6px] ring-ivory md:-left-12">
-            <Image src={photoSrc("covrig-turcesc-1")} alt="Simit, covrig turcesc cu susan" fill sizes="(min-width: 768px) 16vw, 38vw" quality={85} className="object-cover" />
-          </div>
+          {/* Shop front, kept rectangular so the yellow sign stays readable. */}
+          <figure data-curtain="0.7" className="absolute -bottom-3 -left-2 w-[11rem] overflow-hidden rounded-[1.35rem] bg-ivory shadow-[0_30px_60px_-25px_rgb(44_27_19/0.6)] ring-[6px] ring-ivory md:-left-10 md:w-[13rem]">
+            <div className="relative aspect-[461/470]">
+              <Image src="/magazin-fatada.webp" alt="Fațada magazinului Cuptor cu Lemne, cu firma galbenă" fill sizes="208px" quality={85} className="object-cover" />
+            </div>
+            <figcaption className="t-script px-2 py-1.5 text-center text-[1.2rem] leading-none text-bordeaux">{site.address.street}</figcaption>
+          </figure>
 
           <Seal text="Cuptor cu Lemne · Voluntari · " className="absolute -top-5 -right-2 w-24 md:-right-6 md:w-32" rotate={-8} tone="gold" center={<Monogram className="size-9 text-cocoa md:size-11" />} />
         </div>
