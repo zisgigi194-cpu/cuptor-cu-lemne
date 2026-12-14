@@ -30,9 +30,8 @@ Când se confirmă, se scoate `hidden: true` în `lib/catalog.ts` (prețul e în
 
 ## Pachete de înmormântare
 
-Raftul „Colaci de pomană” e pe site, cu secțiune proprie pe homepage. Colac cap femeie (volute), colac cap bărbat (bobițe), arhanghel (încrucișat) și pachetul de 45 lei au poze.
+Raftul „Colaci de pomană” e pe site, cu secțiune proprie pe homepage. Colac arhanghel (volute), colac cap de bărbat (bobițe), prescură (încrucișată) și pachetul de 45 lei au poze.
 
-- Prescură — 15 lei / buc: ascunsă, fără poză. Apare în pachet și în lista de pe homepage.
 - Pachetul costă 45 lei, sub comanda minimă de 50 lei pe WhatsApp: singur nu se poate trimite din coș.
 
 ## Brioșe

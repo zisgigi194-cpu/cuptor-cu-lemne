@@ -21,7 +21,7 @@ const HIGHLIGHTS = [
   {
     icon: HandHeart,
     title: "Făcute în casă",
-    text: "Baclavaua, cremșnitul, fursecurile și cornulețele le facem noi, în atelier. Nu le aducem de nicăieri.",
+    text: "Cremșnitul, prăjiturile, fursecurile și cornulețele le facem noi, în atelier. Nu le aducem de nicăieri.",
   },
   {
     icon: MessageCircle,
@@ -135,16 +135,16 @@ export function TasteInvite() {
 export function FuneralSet() {
   const set = productBySlug("pachet-inmormantare");
   if (!set) return null;
-  const pieces = ["colac-cap-femeie", "colac-cap-barbat", "arhanghel"].map((slug) => productBySlug(slug)).filter((p) => p !== undefined);
+  const pieces = ["colac-arhanghel", "colac-cap-barbat", "prescura"].map((slug) => productBySlug(slug)).filter((p) => p !== undefined);
   const list = [set.slug, ...pieces.map((p) => p.slug)];
   return (
     <section id="colaci" aria-labelledby="colaci-titlu" className="scroll-mt-24 px-3 pt-16 md:px-6 md:pt-24">
       <div className="linen relative mx-auto grid max-w-[88rem] gap-8 overflow-hidden rounded-[2rem] bg-[image:var(--grad-cocoa)] px-5 py-10 text-paper md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center md:rounded-[2.5rem] md:px-12 md:py-14">
         <ListLink list={list} href={productHref(set.slug)} scroll={false} className="group relative block aspect-[4/5] overflow-hidden rounded-[1.5rem] ring-1 ring-white/10 md:aspect-[3/4]">
-          <Image src={photoSrc(set.photos[0])} alt="Colac cap de femeie, colac cap de bărbat și arhanghel" fill sizes="(min-width: 768px) 40vw, 92vw" quality={85} className="photo-tune object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.04]" />
+          <Image src={photoSrc(set.photos[0])} alt="Colac arhanghel, colac cap de bărbat și prescură" fill sizes="(min-width: 768px) 40vw, 92vw" quality={85} className="photo-tune object-cover transition-transform duration-[1.2s] ease-[var(--ease-silk)] group-hover:scale-[1.04]" />
         </ListLink>
         <div>
-          <SectionHead accent="pentru cei dragi" eyebrow="Înmormântare și pomeni" title="Colaci de *pomană*, făcuți cu grijă." id="colaci-titlu" onDark lead="Colac cap de femeie sau de bărbat, prescură și arhanghel. Se iau bucată cu bucată sau tot pachetul." />
+          <SectionHead accent="pentru cei dragi" eyebrow="Înmormântare și pomeni" title="Colaci de *pomană*, făcuți cu grijă." id="colaci-titlu" onDark lead="Colac arhanghel, colac cap de bărbat și prescură. Se iau bucată cu bucată sau tot pachetul." />
           <ul className="mt-6 divide-y divide-white/10 rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
             {pieces.map((p) => (
               <li key={p.slug}>
@@ -157,11 +157,6 @@ export function FuneralSet() {
                 </ListLink>
               </li>
             ))}
-            <li className="flex items-center gap-3 px-4 py-3">
-              <span className="size-12 shrink-0" aria-hidden="true" />
-              <span className="flex-1 font-serif text-lg">Prescură</span>
-              <span className="text-sm text-paper/75">{ron(1500)}</span>
-            </li>
           </ul>
           <p className="mt-5 flex items-baseline gap-2">
             <span className="text-paper/75">Pachetul întreg</span>

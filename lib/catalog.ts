@@ -73,10 +73,10 @@ export const CATEGORIES: readonly Category[] = [
   { id: "covrigi", label: "Covrigi", accent: "calzi", blurb: "Covrig la șir, covrig brașovean și simit.", taste: "sarat", cover: "covrig-impletit-3" },
   { id: "patiserie-sarata", label: "Patiserie sărată", accent: "pentru drum", blurb: "Turte, achma, covridog, suberek, saleuri și fursecuri sărate.", taste: "sarat", cover: "patiserie-covrig-cu-cascaval-2" },
   { id: "patiserie-dulce", label: "Patiserie dulce", accent: "la cafea", blurb: "Cornuri, palmieri, ștrudel, gogoși și covrig cu Nutella.", taste: "dulce", cover: "patiserie-rulou-foietaj-cu-fistic-1" },
-  { id: "baclava", label: "Baclava & sarailie", accent: "cu sirop", blurb: "Baclava clasică, șobiyet și sarailie, făcute în casă. Fistic, nucă, lapte sau vișine.", taste: "dulce", cover: "prajituri-baclava-cu-fistic-1", house: true },
-  { id: "prajituri", label: "Prăjituri", accent: "de cofetărie", blurb: "Eclere, savarine, cremșnit, amandină și diplomat, făcute în casă.", taste: "dulce", cover: "prajituri-mini-tort-cu-fructe-2", house: true },
+  { id: "baclava", label: "Baclava & sarailie", accent: "cu sirop", blurb: "Baclava clasică, șobiyet și sarailie. Fistic, nucă, lapte sau vișine.", taste: "dulce", cover: "prajituri-baclava-cu-fistic-1" },
+  { id: "prajituri", label: "Prăjituri", accent: "de cofetărie", blurb: "Eclere, mini savarine, cremșnit, amandină și diplomat, făcute în casă.", taste: "dulce", cover: "prajituri-mini-tort-cu-fructe-2", house: true },
   { id: "fursecuri", label: "Fursecuri & cornulețe", accent: "la kilogram", blurb: "Semilune cu nucă, fursecuri cu susan și mini biscuiți, făcute în casă, la kilogram.", taste: "dulce", cover: "prajituri-fursecuri-cu-zahar-1", house: true },
-  { id: "colaci", label: "Colaci de pomană", accent: "pentru cei dragi", blurb: "Colac cap de femeie sau de bărbat, prescură și arhanghel, pentru înmormântare și pomeni. Bucata sau pachetul întreg.", taste: "dulce", cover: "colaci-pachet-1" },
+  { id: "colaci", label: "Colaci de pomană", accent: "pentru cei dragi", blurb: "Colac arhanghel, colac cap de bărbat și prescură, pentru înmormântare și pomeni. Bucata sau pachetul întreg.", taste: "dulce", cover: "colaci-pachet-1" },
 ];
 
 export const TAGS: ReadonlyArray<{ id: TagId; label: string }> = [
@@ -99,8 +99,8 @@ export const PRODUCTS: readonly Product[] = [
   { slug: "paine-floare-cu-susan", name: "Floare mică", category: "paine", photos: ["paine-floare-cu-susan-1", "paine-floare-cu-susan-2"], description: "Chifle lipite într-o floare mică. Se rupe bucată cu bucată.", price: 400, unit: "buc" },
   /* Same flower photos would sell the large one at another price. Held until there is its own picture. */
   { slug: "floare-mare", name: "Floare mare cu susan", category: "paine", photos: ["paine-floare-cu-susan-1"], description: "Floare mare, cu susan inclus. 8 lei bucata.", price: 800, unit: "buc", tags: ["susan"], hidden: true },
-  { slug: "paine-alba-in-forma", name: "Tavă mare", category: "paine", photos: ["paine-alba-in-forma-2"], description: "Pâine albă de tavă, simplă sau cu susan, bună de feliat.", price: 600, unit: "buc", variants: ["Simplă", "Cu susan"], tags: ["susan"] },
-  { slug: "tava-mica", name: "Tavă mică", category: "paine", photos: ["paine-alba-in-forma-1"], description: "Pâine albă de tavă, mai mică, cât pentru o masă.", price: 400, unit: "buc" },
+  { slug: "paine-alba-in-forma", name: "Tavă mare", category: "paine", photos: ["paine-alba-in-forma-1"], description: "Pâine albă de tavă, simplă sau cu susan, bună de feliat.", price: 600, unit: "buc", variants: ["Simplă", "Cu susan"], tags: ["susan"] },
+  { slug: "tava-mica", name: "Tavă mică", category: "paine", photos: ["paine-alba-in-forma-2"], description: "Pâine albă de tavă, mai mică, cât pentru o masă.", price: 400, unit: "buc" },
   { slug: "paine-bruna", name: "Pâine neagră", category: "paine", photos: ["paine-bruna-1", "paine-bruna-2"], description: "Pâine neagră, cu gust mai intens și coajă fermă.", price: 500, unit: "buc" },
   { slug: "paine-cu-malai", name: "Pâine cu mălai", category: "paine", photos: ["paine-cu-malai-1"], description: "Pâine rotundă cu coajă galbenă de mălai, crăpată frumos în cuptor.", price: 600, unit: "buc" },
   { slug: "paine-rotunda-tavalita", name: "Pâine cu cartofi mică", category: "paine", photos: ["paine-rotunda-tavalita-1"], description: "Pâine mică cu cartofi, tăvălită prin mălai înainte de copt.", price: 500, unit: "buc" },
@@ -178,8 +178,8 @@ export const PRODUCTS: readonly Product[] = [
 
   /* ---------- Prăjituri (toate făcute la noi) ---------- */
   { slug: "ecler-cu-ciocolata", name: "Ecler", category: "prajituri", photos: ["prajituri-ecler-2", "prajituri-ecler-1"], description: "Ecler umplut. Cu ciocolată, vanilie sau frișcă.", price: 1500, unit: "buc", variants: ["Cu ciocolată", "Cu vanilie", "Cu frișcă"], tags: ["ciocolata", "crema"] },
-  { slug: "choux-cu-frisca", name: "Savarine", category: "prajituri", photos: ["prajituri-choux-cu-frisca-1", "prajituri-choux-cu-frisca-2"], description: "Savarine mini. Se vând la kilogram.", price: 10000, unit: "kg", tags: ["crema"] },
-  { slug: "cremsnit", name: "Cremșnit", category: "prajituri", photos: ["prajituri-cremsnit-1"], description: "Cremșnit făcut în casă: foietaj crocant și un strat gros de cremă.", price: 900, unit: "buc", tags: ["crema"] },
+  { slug: "choux-cu-frisca", name: "Mini savarine", category: "prajituri", photos: ["prajituri-choux-cu-frisca-1", "prajituri-choux-cu-frisca-2"], description: "Mini savarine. 100 lei kilogramul.", price: 10000, unit: "kg", tags: ["crema"] },
+  { slug: "cremsnit", name: "Cremșnit", category: "prajituri", photos: ["prajituri-cremsnit-1"], description: "Cremșnit făcut în casă: foietaj crocant și un strat gros de cremă.", price: 1200, unit: "buc", tags: ["crema"] },
   { slug: "felie-de-tort", name: "Felie de tort asortată", category: "prajituri", photos: ["prajituri-felie-tort-2", "prajituri-felie-tort-1"], description: "Felii de tort și prăjituri asortate: fructe, Oreo, diplomat, felie de lapte.", price: 0, unit: "buc", tags: ["fructe", "crema"], hidden: true },
   { slug: "mini-tort-cu-fructe", name: "Mini tort", category: "prajituri", photos: ["prajituri-mini-tort-cu-fructe-2", "prajituri-mini-tort-cu-fructe-1", "prajituri-mini-tort-glazurat-2", "prajituri-mini-tort-glazurat-1", "prajituri-mini-tort-rosu-1"], description: "Mini tort. Cu fructe, glazură de ciocolată albă sau glazură roșie.", price: 1700, unit: "buc", variants: ["Cu fructe", "Glazură de ciocolată albă", "Glazură roșie"], tags: ["fructe", "ciocolata"] },
   { slug: "prajitura-cu-caramel", name: "Amandină", category: "prajituri", photos: ["prajituri-prajitura-cu-caramel-1"], description: "Amandină, cu blat și glazură.", price: 1500, unit: "buc", tags: ["ciocolata"] },
@@ -198,13 +198,12 @@ export const PRODUCTS: readonly Product[] = [
   { slug: "cornulete-cu-gem", name: "Cornulețe cu gem", category: "fursecuri", photos: ["prajituri-cornulete-cu-gem-1"], description: "Cornulețe fragede umplute cu gem.", price: 0, unit: "kg", tags: ["fructe"], hidden: true },
 
   /* ---------- Colaci de pomană ---------- */
-  /* Each piece 15 lei; the set (one colac cap, prescură, arhanghel) 45 lei. */
-  { slug: "pachet-inmormantare", name: "Pachet pentru înmormântare", category: "colaci", photos: ["colaci-pachet-1", "colac-cap-femeie-1", "colac-cap-barbat-1", "colac-arhanghel-1"], description: "Setul întreg: colac cap (de femeie sau de bărbat), prescură și arhanghel. 45 lei pachetul, față de 15 lei bucata.", price: 4500, unit: "buc", variants: ["Cu colac cap de femeie", "Cu colac cap de bărbat"], featured: true, noMinimum: true },
-  { slug: "colac-cap-femeie", name: "Colac cap de femeie", category: "colaci", photos: ["colac-cap-femeie-1", "colaci-pachet-1"], description: "Colac rotund, cu marginea răsucită și volute în mijloc. Se dă la înmormântare și la pomeni.", price: 1500, unit: "buc" },
+  /* Each piece 15 lei; the set (colac arhanghel, colac cap de bărbat, prescură) 45 lei. */
+  { slug: "pachet-inmormantare", name: "Pachet pentru înmormântare", category: "colaci", photos: ["colaci-pachet-1", "colac-cap-femeie-1", "colac-cap-barbat-1", "colac-arhanghel-1"], description: "Setul întreg: colac arhanghel, colac cap de bărbat și prescură. 45 lei pachetul, față de 15 lei bucata.", price: 4500, unit: "buc", featured: true, noMinimum: true },
+  /* Photo files keep their first names: colac-cap-femeie-1 shows the colac arhanghel, colac-arhanghel-1 the prescură. */
+  { slug: "colac-arhanghel", name: "Colac arhanghel", category: "colaci", photos: ["colac-cap-femeie-1", "colaci-pachet-1"], description: "Colac rotund, cu marginea răsucită și volute în mijloc. Se dă la înmormântare și la pomeni.", price: 1500, unit: "buc" },
   { slug: "colac-cap-barbat", name: "Colac cap de bărbat", category: "colaci", photos: ["colac-cap-barbat-1", "colaci-pachet-1"], description: "Colac rotund, cu marginea răsucită și bobițe rotunde în mijloc. Se dă la înmormântare și la pomeni.", price: 1500, unit: "buc" },
-  { slug: "arhanghel", name: "Arhanghel", category: "colaci", photos: ["colac-arhanghel-1", "colaci-pachet-1"], description: "Colac răsucit, cu brațele încrucișate în mijloc. Face parte din pachetul pentru înmormântare.", price: 1500, unit: "buc" },
-  /* No photo of the prescură yet. Sold in the set; its own card waits for a picture. */
-  { slug: "prescura", name: "Prescură", category: "colaci", photos: [], description: "Prescură pentru pomană. 15 lei bucata.", price: 1500, unit: "buc", hidden: true },
+  { slug: "prescura", name: "Prescură", category: "colaci", photos: ["colac-arhanghel-1", "colaci-pachet-1"], description: "Prescură cu brațele încrucișate în mijloc. Face parte din pachetul pentru înmormântare.", price: 1500, unit: "buc" },
 ];
 
 /*
