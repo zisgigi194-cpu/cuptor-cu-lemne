@@ -4,13 +4,13 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { ProductTile } from "@/components/catalog/product-tile";
-import { CATEGORIES, type CategoryId, PRODUCTS, TAGS, type TagId, categoryById, fold } from "@/lib/catalog";
+import { CATEGORIES, type CategoryId, type Product, TAGS, type TagId, categoryById, fold, listedProducts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 type Taste = "toate" | "sarat" | "dulce";
 
 const SEARCH_TEXT = new Map(
-  PRODUCTS.map((p) => [
+  listedProducts.map((p) => [
     p.slug,
     fold([p.name, p.description, categoryById(p.category).label, ...(p.variants ?? []), ...TAGS.filter((t) => p.tags?.includes(t.id)).map((t) => t.label)].join(" ")),
   ]),
@@ -61,7 +61,7 @@ export function CatalogBrowser() {
 
   const results = useMemo(() => {
     const words = fold(deferredQuery).split(/\s+/).filter(Boolean);
-    return PRODUCTS.filter((p) => {
+    return listedProducts.filter((p) => {
       if (category !== "toate" && p.category !== category) return false;
       if (taste !== "toate" && categoryById(p.category).taste !== taste) return false;
       if (tags.some((t) => !p.tags?.includes(t))) return false;
@@ -70,8 +70,14 @@ export function CatalogBrowser() {
     });
   }, [category, taste, tags, deferredQuery]);
 
+  /* The open card swipes through exactly what is on screen, in screen order. */
+  const resultSlugs = useMemo(() => {
+    if (!(category === "toate" && !deferredQuery.trim() && tags.length === 0)) return results.map((p) => p.slug);
+    return CATEGORIES.flatMap((c) => results.filter((p) => p.category === c.id).map((p) => p.slug));
+  }, [results, category, tags, deferredQuery]);
+
   const visibleCategories = CATEGORIES.filter((c) => taste === "toate" || c.taste === taste);
-  const countIn = (id: CategoryId) => PRODUCTS.filter((p) => p.category === id).length;
+  const countIn = (id: CategoryId) => listedProducts.filter((p) => p.category === id).length;
   const filtered = category !== "toate" || taste !== "toate" || tags.length > 0 || deferredQuery.trim() !== "";
   const grouped = category === "toate" && !deferredQuery.trim() && tags.length === 0;
 
@@ -165,7 +171,7 @@ export function CatalogBrowser() {
         <div className="mx-auto max-w-[88rem]">
           <div className="flex gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Categorii">
             <button type="button" role="radio" aria-checked={category === "toate"} onClick={() => pickCategory("toate")} className="chip shrink-0">
-              Toate <span className="ml-1.5 opacity-60">{PRODUCTS.length}</span>
+              Toate <span className="ml-1.5 opacity-60">{listedProducts.length}</span>
             </button>
             {visibleCategories.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={category === c.id} onClick={() => pickCategory(c.id)} className="chip shrink-0 whitespace-nowrap">
@@ -213,14 +219,14 @@ export function CatalogBrowser() {
                       Doar {c.label.toLowerCase()}
                     </button>
                   </div>
-                  <Grid items={items} eager={index === 0} />
+                  <Grid items={items} list={resultSlugs} eager={index === 0} />
                 </section>
               );
             })
         ) : (
           <>
             {category !== "toate" ? <p className="mt-1 max-w-2xl text-cocoa-soft">{categoryById(category).blurb}</p> : null}
-            <Grid items={results} eager />
+            <Grid items={results} list={resultSlugs} eager />
           </>
         )}
       </div>
@@ -228,11 +234,11 @@ export function CatalogBrowser() {
   );
 }
 
-function Grid({ items, eager }: { items: typeof PRODUCTS; eager?: boolean }) {
+function Grid({ items, list, eager }: { items: readonly Product[]; list: readonly string[]; eager?: boolean }) {
   return (
     <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
       {items.map((p, i) => (
-        <ProductTile key={p.slug} product={p} priority={eager && i < 4} />
+        <ProductTile key={p.slug} product={p} list={list} priority={eager && i < 4} />
       ))}
     </div>
   );

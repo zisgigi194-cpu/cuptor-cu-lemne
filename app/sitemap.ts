@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PRODUCTS, productHref } from "@/lib/catalog";
+import { listedProducts, productHref } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,6 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: site.url, changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/produse`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${site.url}/vizita`, changeFrequency: "monthly", priority: 0.6 },
-    ...PRODUCTS.map((p) => ({ url: `${site.url}${productHref(p.slug)}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...listedProducts.map((p) => ({ url: `${site.url}${productHref(p.slug)}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

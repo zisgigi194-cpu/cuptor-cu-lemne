@@ -2,13 +2,14 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { MIN_ORDER, PRODUCTS, qtyLabel, ron, type Unit, unitStep } from "@/lib/catalog";
+import { MIN_ORDER, listedProducts, qtyLabel, ron, type Unit, unitStep } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 /*
  * The basket, kept in localStorage. No payment on the site: checkout writes
  * a WhatsApp message, the shop confirms it, and the order is ready when the
- * guest walks in. Minimum order: MIN_ORDER.
+ * guest walks in. Minimum order: MIN_ORDER, waived when the basket holds a
+ * product marked `noMinimum` (the funeral set).
  *
  * Lines keep only slug, variant and quantity; name, price and photo are read
  * from the catalog, so a price change reaches baskets that are already saved.
@@ -74,7 +75,7 @@ export const useCart = create<CartState>()(
         return {
           ...current,
           ...s,
-          lines: (s?.lines ?? []).filter((l) => PRODUCTS.some((p) => p.slug === l.slug)),
+          lines: (s?.lines ?? []).filter((l) => listedProducts.some((p) => p.slug === l.slug)),
         };
       },
       /* Hydrated after mount (CartHydrator) so server and first client render match. */
@@ -88,7 +89,7 @@ export type ResolvedLine = CartLine & { name: string; unit: Unit; step: number; 
 /** Lines with their catalog data (name, unit, price, photo). */
 export function resolveLines(lines: CartLine[]): ResolvedLine[] {
   return lines.flatMap((line) => {
-    const p = PRODUCTS.find((x) => x.slug === line.slug);
+    const p = listedProducts.find((x) => x.slug === line.slug);
     return p ? [{ ...line, name: p.name, unit: p.unit, step: unitStep(p.unit), price: p.price, photo: p.photos[0] }] : [];
   });
 }
@@ -98,7 +99,10 @@ export const cartTotal = (lines: ResolvedLine[]) => lines.reduce((sum, l) => sum
 /** Pieces count one by one; a weighed product counts once. */
 export const cartCount = (lines: ResolvedLine[]) => lines.reduce((sum, l) => sum + (l.unit === "buc" ? l.qty : 1), 0);
 
-export const missingForMinimum = (total: number) => Math.max(0, MIN_ORDER - total);
+/** True when a line in the basket waives the minimum order. */
+export const waivesMinimum = (lines: ResolvedLine[]) => lines.some((l) => listedProducts.find((p) => p.slug === l.slug)?.noMinimum);
+
+export const missingForMinimum = (total: number, lines: ResolvedLine[]) => (waivesMinimum(lines) ? 0 : Math.max(0, MIN_ORDER - total));
 
 /** The WhatsApp message the guest sends. Plain text, one line per item. */
 export function orderMessage(lines: ResolvedLine[], pickup: Pickup) {

@@ -1,82 +1,44 @@
-# Produse de verificat cu proprietarul
+# De confirmat cu proprietarul
 
-Toate prețurile sunt **1 RON** până primim lista reală. Prețurile se schimbă în `lib/catalog.ts` (câmpul `price`, în bani: 1250 = 12,50 RON). După ce toate sunt reale, puneți `PRICES_FINAL = true`.
+Prețurile publicate sunt cele din lista primită. Mai jos e ce **nu** apare în magazin: fie lipsește prețul, fie nu avem o poză care să fie chiar produsul ăsta. Nu punem 1 RON și nu vindem aceeași poză la două prețuri.
 
-Comanda minimă: `MIN_ORDER = 5000` (50 RON).
+Când se confirmă, se scoate `hidden: true` în `lib/catalog.ts` (prețul e în bani: `800` = 8 RON).
 
-## 1. Denumiri / descrieri nesigure
+## Au preț, nu au poză proprie
 
-Marcate `review: true` în catalog. Verificați numele și ce conțin.
-
-| Raft | Produs | Pagina |
+| Produs | Preț | De ce stă ascuns |
 |---|---|---|
-| Pâine | Pâine brună | `/produse/paine-bruna` |
-| Pâine | Pâine rotundă tăvălită | `/produse/paine-rotunda-tavalita` |
-| Pâine | Pâine ovală crestată | `/produse/paine-ovala-crestata` |
-| Baghete & ciabatta | Sandviș în baghetă | `/produse/sandvis-in-bagheta` |
-| Patiserie sărată | Foietaj cu șuncă | `/produse/foietaj-cu-sunca` |
-| Patiserie sărată | Plăcintă din foi | `/produse/placinta-din-foi` |
-| Patiserie sărată | Plăcintă foietaj | `/produse/placinta-foietaj` |
-| Patiserie sărată | Ștrudel | `/produse/rulou-foietaj-cu-branza` |
-| Patiserie sărată | Pateu lung cu susan | `/produse/pateu-lung-cu-susan` |
-| Patiserie sărată | Pateuri mici cu susan | `/produse/pateuri-mici-cu-susan` |
-| Patiserie sărată | Biluțe cu susan | `/produse/bilute-cu-susan` |
-| Patiserie dulce | Rulou cu nucă | `/produse/rulou-cu-nuca` |
-| Patiserie dulce | Rulou dulce cu zahăr | `/produse/rulou-cu-zahar` |
-| Patiserie dulce | Rulou foietaj glazurat | `/produse/rulou-foietaj-glazurat` |
-| Baclava & kadaif | Baclava rulată cu fistic | `/produse/baclava-rulata-cu-fistic` |
-| Baclava & kadaif | Baclava clasică | `/produse/baclava-clasica` |
-| Baclava & kadaif | Baclava cu cremă | `/produse/baclava-cu-crema` |
-| Baclava & kadaif | Baclava cu sirop roșu | `/produse/baclava-cu-sirop-rosu` |
-| Prăjituri | Cremșnit | `/produse/cremsnit` |
-| Prăjituri | Mini tort glazurat | `/produse/mini-tort-glazurat` |
-| Prăjituri | Mini tort roșu | `/produse/mini-tort-rosu` |
-| Prăjituri | Prăjitură cu caramel | `/produse/prajitura-cu-caramel` |
-| Prăjituri | Prăjitură cu cremă | `/produse/prajitura-cu-crema` |
-| Fursecuri & cornulețe | Fursecuri crăpate cu zahăr | `/produse/fursecuri-cu-zahar` |
+| Floare mare cu susan | 8 lei / buc | Pozele de floare sunt pe cardul Floare mică (4 lei). |
+| Pâine cu cartofi mare | 10 lei / buc | Nu e în fotografii. Pâinea rotundă albă e pâinea cu cartofi de 5 lei. |
+| Lipie turcească mare | 6 lei / buc | Cele trei poze nu se deosebesc de lipia de 4 lei. |
+| Gogoașă simplă împletită | 3 lei / buc | Pozele de gogoși sunt pătrate, pudrate, nu împletite. |
+| Sarailie cu nucă | 70 lei / kg | Poza de sarailie e cu fistic (90 lei / kg). |
 
-## 2. Se vând la bucată sau la kilogram?
+## Au poză, nu au preț
 
-Acum sunt la **kilogram** (pași de 0,5 kg). Confirmați sau mutați la bucată (`unit: "buc"`).
+| Produs | Unde era |
+|---|---|
+| Franzelă albă | Prima în lista de baghete. Se pune în față imediat ce avem prețul: se vinde. |
+| Felie de tort asortată | Fructe, Oreo, diplomat, felie de lapte. |
+| Baclava cu ciocolată | Raftul de baclava. Nuca e 70 lei/kg, fisticul 90, laptele 120. Ciocolata nu e în regulă. |
+| Sandviș în baghetă | N-a fost în listă. |
+| Tartă cu fructe | N-a fost în listă. |
+| Fursecuri cu ciocolată | N-au fost în listă. |
+| Fursecuri cu nucă | N-au fost în listă. |
+| Fursecuri cu stafide | N-au fost în listă. |
+| Cornulețe cu gem | N-au fost în listă. |
 
-- Covrigei cu mac (Covrigi & chifle)
-- Covrigei cu susan (Covrigi & chifle)
-- Pateuri mici cu susan (Patiserie sărată)
-- Sărățele cu mac (Patiserie sărată)
-- Pogăcele cu susan (Patiserie sărată)
-- Biluțe cu susan (Patiserie sărată)
-- Grisine cu susan (Patiserie sărată)
-- Mini croissante (Patiserie dulce)
-- Baclava cu fistic (Baclava & kadaif)
-- Baclava triunghi cu fistic (Baclava & kadaif)
-- Baclava rulată cu fistic (Baclava & kadaif)
-- Baclava cu nucă (Baclava & kadaif)
-- Baclava clasică (Baclava & kadaif)
-- Baclava cu ciocolată (Baclava & kadaif)
-- Baclava cu cremă (Baclava & kadaif)
-- Baclava cu sirop roșu (Baclava & kadaif)
-- Kadaif (Baclava & kadaif)
-- Fursecuri cu ciocolată (Fursecuri & cornulețe)
-- Fursecuri cu nucă (Fursecuri & cornulețe)
-- Fursecuri cu stafide (Fursecuri & cornulețe)
-- Fursecuri crăpate cu zahăr (Fursecuri & cornulețe)
-- Fursecuri fragede (Fursecuri & cornulețe)
-- Cornulețe cu zahăr pudră (Fursecuri & cornulețe)
-- Cornulețe cu gem (Fursecuri & cornulețe)
+## Pachete de înmormântare
 
-## 3. Produse cu mai multe feluri (clientul alege)
+Raftul „Colaci de pomană” e pe site, cu secțiune proprie pe homepage. Colac cap femeie (volute), colac cap bărbat (bobițe), arhanghel (încrucișat) și pachetul de 45 lei au poze.
 
-- Pâine albă simplă & cu susan
-- Covrig mare împletit
+- Prescură — 15 lei / buc: ascunsă, fără poză. Apare în pachet și în lista de pe homepage.
+- Pachetul costă 45 lei, sub comanda minimă de 50 lei pe WhatsApp: singur nu se poate trimite din coș.
 
-## 4. Poze lăsate deoparte
+## Brioșe
 
-- `atelier-1`, `vitrina-1`, `chifla-rotunda-1`: apar persoane (fără acord).
-- `lipii-asortate-1`: s-a păstrat doar varianta 2 (copertă la „Lipii & pide”).
-- `paini-asortate-1..4`: folosite doar ca poze de atmosferă / copertă, nu ca produs.
+Poza e pe site (`patiserie-briose-1`), cardul e ascuns: lipsesc prețul și sortimentele.
 
-## 5. Încă lipsesc
+## Scos din vânzare, poza rămâne
 
-- Prețurile reale.
-- Domeniul site-ului (acum `cuptorculemne.ro` în `lib/site.ts`), pentru Google și link-uri de share.
-- Instagram / Facebook, dacă există.
+Chifla lungă cu susan nu se mai vinde. Poza e în galeria de vitrină (`chifla-glazurata-cu-susan-1`).

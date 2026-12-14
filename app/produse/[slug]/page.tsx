@@ -4,12 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/catalog/product-detail";
 import { PageShell } from "@/components/page-shell";
-import { PRICES_FINAL, PRODUCTS, categoryById, photoSrc, productBySlug, productHref } from "@/lib/catalog";
+import { PRICES_FINAL, categoryById, listedProducts, photoSrc, productBySlug, productHref } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 /* One page per product: shareable, indexable, built at deploy time. */
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return listedProducts.map((p) => ({ slug: p.slug }));
 }
 
 export const dynamicParams = false;
