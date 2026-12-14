@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CatalogBrowser } from "@/components/catalog/catalog-browser";
 import { PageShell } from "@/components/page-shell";
-import { MIN_ORDER, PRODUCTS, ron } from "@/lib/catalog";
+import { CATEGORIES, MIN_ORDER, listedProducts, ron } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function ProductsPage() {
             Produse <em className="gild-bordeaux">proaspete</em>
           </h1>
           <p className="t-lead mt-3 max-w-2xl text-cocoa-soft">
-            {PRODUCTS.length} produse pe 9 rafturi. Puneți în coș ce vă place și trimiteți comanda pe WhatsApp (minim {ron(MIN_ORDER)}). Când intrați în magazin, e deja pregătită.
+            {listedProducts.length} produse pe {CATEGORIES.length} rafturi. Puneți în coș ce vă place și trimiteți comanda pe WhatsApp (minim {ron(MIN_ORDER)}). Când intrați în magazin, e deja pregătită.
           </p>
         </div>
       </section>

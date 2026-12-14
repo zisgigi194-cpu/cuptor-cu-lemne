@@ -26,9 +26,12 @@ export function ProductDetail({ product, inSheet }: { product: Product; inSheet?
         <Gallery photos={product.photos} alt={product.name} priority />
 
         <div className="flex min-w-0 flex-col">
-          <Link href={`/produse?categorie=${category.id}`} className="t-eyebrow self-start text-[0.64rem] text-bordeaux hover:underline">
-            {category.label}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/produse?categorie=${category.id}`} className="t-eyebrow text-[0.64rem] text-bordeaux hover:underline">
+              {category.label}
+            </Link>
+            {category.house ? <span className="rounded-full bg-cream px-2.5 py-1 text-[0.68rem] font-medium text-cocoa ring-1 ring-line-gold">Făcut în casă</span> : null}
+          </div>
           <Title id="produs-titlu" className="t-h2 mt-2 !text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] text-balance">
             {product.name}
           </Title>
@@ -53,7 +56,7 @@ export function ProductDetail({ product, inSheet }: { product: Product; inSheet?
           <ol className="mt-6 grid gap-2 rounded-2xl bg-cream/70 p-4 text-sm ring-1 ring-line-gold">
             <li className="flex gap-2.5">
               <MessageCircle className="mt-0.5 size-4 shrink-0 text-bordeaux" aria-hidden="true" />
-              <span>Trimiteți coșul pe WhatsApp (comandă minimă {ron(MIN_ORDER)}).</span>
+              <span>{product.noMinimum ? "Trimiteți coșul pe WhatsApp. Pentru acest pachet nu există comandă minimă." : `Trimiteți coșul pe WhatsApp (comandă minimă ${ron(MIN_ORDER)}).`}</span>
             </li>
             <li className="flex gap-2.5">
               <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-bordeaux text-[0.6rem] font-bold text-paper">✓</span>
@@ -79,7 +82,7 @@ export function ProductDetail({ product, inSheet }: { product: Product; inSheet?
           </div>
           <div className="-mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
             {related.map((p) => (
-              <ProductTile key={p.slug} product={p} sizes="220px" className="w-[44vw] max-w-[15rem] shrink-0 snap-start" />
+              <ProductTile key={p.slug} product={p} list={productsIn(product.category).map((x) => x.slug)} sizes="220px" className="w-[44vw] max-w-[15rem] shrink-0 snap-start" />
             ))}
           </div>
         </section>

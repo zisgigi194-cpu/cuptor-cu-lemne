@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Monogram } from "@/components/brand";
 import { lockScroll } from "@/components/smooth-scroll";
-import { cartCount, cartTotal, missingForMinimum, orderMessage, resolveLines, useCart } from "@/lib/cart";
+import { cartCount, cartTotal, missingForMinimum, orderMessage, resolveLines, useCart, waivesMinimum } from "@/lib/cart";
 import { MIN_ORDER, photoSrc, productHref, qtyLabel, ron } from "@/lib/catalog";
 import { HOURS, localNow } from "@/lib/hours";
 import { site, telHref, whatsappHref } from "@/lib/site";
@@ -58,8 +58,9 @@ export function BasketDrawer() {
   const lines = useMemo(() => resolveLines(rawLines), [rawLines]);
   const count = cartCount(lines);
   const total = cartTotal(lines);
-  const missing = missingForMinimum(total);
-  const progress = Math.min(1, total / MIN_ORDER);
+  const missing = missingForMinimum(total, lines);
+  const waived = waivesMinimum(lines) && total < MIN_ORDER;
+  const progress = waived ? 1 : Math.min(1, total / MIN_ORDER);
   const otherDay = pickup.day !== "Azi" && pickup.day !== "Mâine";
   const todayClosed = (() => {
     const { day, hour } = localNow();
@@ -256,6 +257,8 @@ export function BasketDrawer() {
                     <>
                       Comanda minimă este {ron(MIN_ORDER)}. Mai adăugați <strong>{ron(missing)}</strong>.
                     </>
+                  ) : waived ? (
+                    "Pachetul pentru înmormântare se poate comanda fără minim. Plata se face în magazin, la ridicare."
                   ) : (
                     "Ați atins comanda minimă. Plata se face în magazin, la ridicare."
                   )}

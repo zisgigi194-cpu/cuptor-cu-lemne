@@ -39,7 +39,7 @@ export function BasketButton() {
       type="button"
       data-cart-target
       onClick={() => setOpen(true)}
-      aria-label={count ? `Coșul tău: ${count} produse, ${ron(cartTotal(lines))}` : "Coșul tău este gol"}
+      aria-label={count ? `Coșul tău: ${count} ${count === 1 ? "produs" : "produse"}, ${ron(cartTotal(lines))}` : "Coșul tău este gol"}
       className="btn btn-ghost btn-sm relative !overflow-visible max-sm:!px-3.5"
     >
       <ShoppingBag aria-hidden="true" className="size-4" strokeWidth={1.6} />

@@ -728,3 +728,29 @@ dialog.greeting[open] .greeting-card {
     transform: translateY(8px);
   }
 }
+
+/* Product card: the next/previous product slides in from the side it came from. */
+.sheet-slide-next {
+  animation: sheet-slide-next 320ms var(--ease-silk);
+}
+.sheet-slide-prev {
+  animation: sheet-slide-prev 320ms var(--ease-silk);
+}
+@keyframes sheet-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes sheet-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-slide-next,
+  .sheet-slide-prev {
+    animation: none;
+  }
+}

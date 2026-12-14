@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Monogram, Seal } from "@/components/brand";
 import { OpenStatus } from "@/components/open-status";
 import { SplitText } from "@/components/split-text";
-import { MIN_ORDER, PRODUCTS, photoSrc, ron } from "@/lib/catalog";
+import { MIN_ORDER, listedProducts, photoSrc, ron } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
 /**
@@ -41,7 +41,7 @@ export function Hero() {
 
           <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/produse" className="btn btn-primary h-14 px-8">
-              Vezi cele {PRODUCTS.length} de produse
+              Vezi cele {listedProducts.length} de produse
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <Link href="/#cum-comanzi" className="btn btn-ghost h-14 px-7">
