@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 /**
  * First screen. The promise, the two ways in (products, how to order) and
- * a real photo of the oven.
+ * two real photos: the oven, and the shop front.
  */
 export function Hero() {
   return (
@@ -61,7 +61,13 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Shop-front photo removed until the owner sends a new one (public/magazin-fatada.webp is kept). */}
+          {/* Shop front, kept rectangular and wide so the yellow sign stays readable. */}
+          <figure data-curtain="0.7" className="absolute -bottom-8 -left-3 w-[15rem] overflow-hidden rounded-[1.35rem] bg-ivory shadow-[0_30px_60px_-25px_rgb(44_27_19/0.6)] ring-[6px] ring-ivory sm:w-[18rem] md:-bottom-10 md:-left-12 md:w-[19rem]">
+            <div className="relative aspect-[960/522]">
+              <Image src="/magazin-fatada.webp" alt="Fațada magazinului Cuptor cu Lemne, cu firma galbenă" fill sizes="(min-width: 640px) 304px, 240px" quality={85} className="object-cover" />
+            </div>
+            <figcaption className="t-script px-2 py-1.5 text-center text-[1.2rem] leading-none text-bordeaux">{site.address.street}</figcaption>
+          </figure>
 
           <Seal text="Cuptor cu Lemne · Voluntari · " className="absolute -top-5 -right-2 w-24 md:-right-6 md:w-32" rotate={-8} tone="gold" center={<Monogram className="size-9 text-cocoa md:size-11" />} />
         </div>
