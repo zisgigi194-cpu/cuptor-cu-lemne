@@ -4,7 +4,7 @@ import { Check, MessageCircle, Minus, Phone, Plus, ShoppingBag, Store, X } from 
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Monogram } from "@/components/brand";
+import { LogoBadge } from "@/components/brand";
 import { lockScroll } from "@/components/smooth-scroll";
 import { cartCount, cartTotal, missingForMinimum, orderMessage, resolveLines, useCart, waivesMinimum } from "@/lib/cart";
 import { MIN_ORDER, photoSrc, productHref, qtyLabel, ron } from "@/lib/catalog";
@@ -112,7 +112,7 @@ export function BasketDrawer() {
 
         {sent ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 overflow-y-auto p-8 text-center">
-            <Monogram className="size-16 text-gold" />
+            <LogoBadge className="w-40" sizes="160px" />
             <p className="t-script text-6xl text-bordeaux">Mulțumim!</p>
             <p className="t-lead max-w-xs">S-a deschis WhatsApp cu comanda. Trimiteți mesajul, iar noi vă confirmăm. Când intrați în magazin, comanda e deja pregătită.</p>
             <p className="text-sm text-cocoa-soft">Nu s-a deschis WhatsApp? Sunați-ne la {site.phoneDisplay}.</p>

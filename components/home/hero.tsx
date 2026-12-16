@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Monogram, Seal } from "@/components/brand";
+import { LogoBadge, Monogram, Seal } from "@/components/brand";
 import { OpenStatus } from "@/components/open-status";
 import { SplitText } from "@/components/split-text";
 import { MIN_ORDER, listedProducts, photoSrc, ron } from "@/lib/catalog";
@@ -26,6 +26,8 @@ export function Hero() {
             </span>
             <OpenStatus />
           </div>
+
+          <LogoBadge priority sizes="(min-width: 768px) 288px, 208px" className="mt-6 w-52 md:w-72" />
 
           <p data-reveal className="t-script mt-6 text-[clamp(2.2rem,1.5rem+2.6vw,4rem)] leading-none text-gold">
             Cald, de la 6 dimineața,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import Image from "next/image";
-import { Monogram } from "@/components/brand";
+import { LogoBadge } from "@/components/brand";
 import { OpenStatus } from "@/components/open-status";
 import { PageIntro } from "@/components/page-intro";
 import { PageShell } from "@/components/page-shell";
@@ -30,7 +30,7 @@ export default function VisitPage() {
                 {site.address.city}, {site.address.postalCode}
               </p>
             </div>
-            <Monogram className="size-14 shrink-0 text-gold" />
+            <LogoBadge className="w-28 shrink-0 md:w-36" sizes="144px" />
           </div>
           <div>
             <p className="t-eyebrow text-bordeaux">Program</p>

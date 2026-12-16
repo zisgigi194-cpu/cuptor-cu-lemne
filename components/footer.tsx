@@ -1,6 +1,6 @@
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo, Scallops } from "@/components/brand";
+import { LogoBadge, Scallops } from "@/components/brand";
 import { OpenStatus } from "@/components/open-status";
 import { CATEGORIES } from "@/lib/catalog";
 import { HOURS_ROWS } from "@/lib/hours";
@@ -16,7 +16,7 @@ export function Footer() {
         </p>
         <div className="relative mx-auto grid max-w-[88rem] gap-12 px-6 pt-20 pb-28 md:grid-cols-2 md:px-10 md:pb-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <Logo onDark />
+            <LogoBadge className="w-52 drop-shadow-[0_10px_24px_rgb(0_0_0/0.5)] md:w-60" sizes="240px" />
             <p className="t-lead mt-6 max-w-sm text-paper/75">
               Pâine, covrigi, lipii turcești, patiserie, baclava și prăjituri. Comandați pe WhatsApp, iar când intrați în magazin comanda e deja pregătită.
             </p>

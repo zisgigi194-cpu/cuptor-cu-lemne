@@ -72,6 +72,7 @@ const jsonLd = {
   hasMap: site.mapsUrl,
   servesCuisine: ["Românească", "Turcească"],
   image: `${site.url}/selectate-website/brutarie-vitrina-2.webp`,
+  logo: `${site.url}/logo-la-omer.webp`,
   openingHoursSpecification: HOURS.map(([open, close], day) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: DAYS[day],

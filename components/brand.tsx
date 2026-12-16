@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,32 +29,55 @@ export function Monogram({ className }: { className?: string }) {
   );
 }
 
+/** The owner's logo file: transparent badge, 1475×829. */
+export const LOGO = { src: "/logo-la-omer.webp", width: 1475, height: 829 } as const;
+const LOGO_ALT = "Brutărie La Ömer, Patiserie";
+
 /**
- * Wordmark, after the shop sign: yellow letters on a soot-black board,
- * with the oven mark in a yellow disc beside it.
+ * The shop's logo badge (yellow and black, wheat wreath and ribbon).
+ * Size it with a width class; height follows the 16:9 ratio.
+ * Pass decorative when a text name sits right next to it.
+ */
+export function LogoBadge({
+  className,
+  sizes = "160px",
+  priority,
+  decorative,
+}: {
+  className?: string;
+  sizes?: string;
+  priority?: boolean;
+  decorative?: boolean;
+}) {
+  return (
+    <Image
+      src={LOGO.src}
+      width={LOGO.width}
+      height={LOGO.height}
+      alt={decorative ? "" : LOGO_ALT}
+      sizes={sizes}
+      priority={priority}
+      className={cn("h-auto w-32 drop-shadow-[0_6px_10px_rgb(29_24_20/0.35)] select-none", className)}
+      draggable={false}
+    />
+  );
+}
+
+/**
+ * Header and menu mark: the logo badge alone, sized to sit inside the
+ * 76px bar. The badge carries the name, so no wordmark beside it.
  */
 export function Logo({ onDark, compact }: { onDark?: boolean; compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2 sm:gap-2.5">
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[image:var(--grad-gold)] text-cocoa shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_14px_-6px_rgb(29_24_20/0.6)] sm:size-11">
-        <Monogram className="size-7 sm:size-9" />
-      </span>
-      <span className="leading-none">
-        <span
-          className={cn(
-            "block rounded-md bg-cocoa px-2.5 pt-[0.32rem] pb-[0.26rem] font-serif text-[0.92rem] font-[800] tracking-[0.02em] whitespace-nowrap text-gold-light uppercase [font-variation-settings:'SOFT'_100,'WONK'_0] sm:text-[1.18rem]",
-            onDark && "ring-1 ring-gold-light/40",
-          )}
-        >
-          Cuptor cu Lemne
-        </span>
-        {compact ? null : (
-          <span className={cn("t-eyebrow mt-1.5 hidden text-[0.52rem] tracking-[0.26em] sm:block", onDark ? "text-gold-light/80" : "text-cocoa-soft")}>
-            Pâine · Covrigi · Patiserie · Baclava
-          </span>
-        )}
-      </span>
-    </span>
+    <LogoBadge
+      priority={!onDark}
+      sizes="120px"
+      className={cn(
+        "w-[5.75rem] sm:w-[6.75rem]",
+        compact && "w-[5.5rem] sm:w-[6rem]",
+        onDark && "drop-shadow-[0_6px_14px_rgb(0_0_0/0.45)]",
+      )}
+    />
   );
 }
 
