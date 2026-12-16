@@ -9,7 +9,6 @@ Când se confirmă, se scoate `hidden: true` în `lib/catalog.ts` (prețul e în
 | Produs | Preț | De ce stă ascuns |
 |---|---|---|
 | Floare mare cu susan | 8 lei / buc | Pozele de floare sunt pe cardul Floare mică (4 lei). |
-| Pâine cu cartofi mare | 10 lei / buc | Nu e în fotografii. Pâinea rotundă albă e pâinea cu cartofi de 5 lei. |
 | Lipie turcească mare | 6 lei / buc | Cele trei poze nu se deosebesc de lipia de 4 lei. |
 | Gogoașă simplă împletită | 3 lei / buc | Pozele de gogoși sunt pătrate, pudrate, nu împletite. |
 | Sarailie cu nucă | 70 lei / kg | Poza de sarailie e cu fistic (90 lei / kg). |

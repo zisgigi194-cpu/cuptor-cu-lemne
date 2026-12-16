@@ -93,7 +93,8 @@ export const TAGS: ReadonlyArray<{ id: TagId; label: string }> = [
 
 export const PRODUCTS: readonly Product[] = [
   /* ---------- Pâine ---------- */
-  { slug: "paine-cu-maia", name: "Pâine cu maia mică", category: "paine", photos: ["paine-cu-maia-1", "paine-cu-maia-2"], description: "Pâine mică cu maia, rotundă, cu coaja crăpată în cuptor și miez aerat.", price: 500, unit: "buc" },
+  { slug: "paine-cu-maia", name: "Pâine cu maia mică", category: "paine", photos: ["paine-cu-maia-1"], description: "Pâine mică cu maia, rotundă, cu coaja crăpată în cuptor și miez aerat.", price: 500, unit: "buc" },
+  { slug: "paine-cu-maia-mare", name: "Pâine cu maia mare", category: "paine", photos: ["paine-cu-maia-2"], description: "Pâine mare cu maia, rotundă, cu coaja crăpată în cuptor și miez aerat.", price: 1000, unit: "buc" },
   { slug: "paine-taraneasca", name: "Pâine cu semințe", category: "paine", photos: ["paine-lunga-1", "paine-lunga-3", "paine-lunga-2"], description: "Pâine lungă cu semințe, crestată, cu coajă rumenă.", price: 500, unit: "buc" },
   { slug: "paine-rasucita", name: "Pâine cu maia răsucită", category: "paine", photos: ["paine-rasucita-1", "paine-rasucita-2", "paine-rasucita-3"], description: "Pâine cu maia, împletită și răsucită înainte de copt, cu coaja lucioasă.", price: 500, unit: "buc" },
   { slug: "paine-floare-cu-susan", name: "Floare mică", category: "paine", photos: ["paine-floare-cu-susan-1", "paine-floare-cu-susan-2"], description: "Chifle lipite într-o floare mică. Se rupe bucată cu bucată.", price: 400, unit: "buc" },
@@ -104,10 +105,9 @@ export const PRODUCTS: readonly Product[] = [
   { slug: "paine-bruna", name: "Pâine neagră", category: "paine", photos: ["paine-bruna-1", "paine-bruna-2"], description: "Pâine neagră, cu gust mai intens și coajă fermă.", price: 500, unit: "buc" },
   { slug: "paine-cu-malai", name: "Pâine cu mălai", category: "paine", photos: ["paine-cu-malai-1"], description: "Pâine rotundă cu coajă galbenă de mălai, crăpată frumos în cuptor.", price: 600, unit: "buc" },
   { slug: "paine-rotunda-tavalita", name: "Pâine cu cartofi mică", category: "paine", photos: ["paine-rotunda-tavalita-1"], description: "Pâine mică cu cartofi, tăvălită prin mălai înainte de copt.", price: 500, unit: "buc" },
-  /* No photo of the large potato loaf. The round white one is the 5 lei potato bread. */
-  { slug: "paine-cartofi-mare", name: "Pâine cu cartofi mare", category: "paine", photos: [], description: "Pâine mare cu cartofi. 10 lei bucata.", price: 1000, unit: "buc", hidden: true },
   { slug: "paine-ovala-crestata", name: "Pâine durum", category: "paine", photos: ["paine-ovala-crestata-2", "paine-ovala-crestata-1"], description: "Pâine durum, ovală, pudrată cu făină și crestată adânc.", price: 500, unit: "buc" },
-  { slug: "paine-rotunda-alba", name: "Pâine cu cartofi", category: "paine", photos: ["paine-rotunda-alba-1", "paine-rotunda-alba-2"], description: "Pâine rotundă cu cartofi, coajă deschisă și crestătură în cruce.", price: 500, unit: "buc" },
+  { slug: "paine-rotunda-alba", name: "Pâine cu cartofi mică", category: "paine", photos: ["paine-rotunda-alba-1"], description: "Pâine mică rotundă cu cartofi, coajă deschisă și crestătură în cruce.", price: 500, unit: "buc" },
+  { slug: "paine-cartofi-mare", name: "Pâine cu cartofi mare", category: "paine", photos: ["paine-rotunda-alba-2"], description: "Pâine mare rotundă cu cartofi, coajă deschisă și crestătură în cruce.", price: 1000, unit: "buc" },
   { slug: "paine-de-casa", name: "Pâine cu secară", category: "paine", photos: ["paine-rotunda-crestata-1", "paine-rotunda-crestata-2"], description: "Pâine cu secară, rotundă, cu coaja lucioasă și rumenă.", price: 500, unit: "buc" },
 
   /* ---------- Baghete & chifle ---------- */
