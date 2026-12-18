@@ -45,6 +45,8 @@ export const metadata: Metadata = {
     "Pâine cu maia, ciabatta, lipii turcești, covrigi, patiserie, baclava și prăjituri. Comandați pe WhatsApp și găsiți comanda gata pregătită în magazin. Strada Pașcani 2, Voluntari. Deschis zilnic de la 06:00.",
   keywords: ["Cuptor cu Lemne", "brutărie Voluntari", "pâine cu maia", "ciabatta", "lipie turcească", "simit", "pide", "baclava", "kadaif", "patiserie turcească", "prăjituri Voluntari", site.address.city],
   openGraph: { type: "website", locale: "ro_RO", siteName: site.name },
+  /* Google Search Console ownership check. */
+  verification: { google: "PB1xW3qqAqtxotBy30bpMrA-m_Q2530POVG3qJjpM0w" },
 };
 
 export const viewport: Viewport = {
